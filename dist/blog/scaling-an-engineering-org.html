@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f2e9" />
+  <meta name="description" content="I built a fictional engineering org growing from 152 to 400 and asked what I would look at first as its People partner. Span of control and the manager bench come before any rating curve or past playbook I would copy." />
+  <title>Scaling an engineering org from 150 to 400 people: an HRBP’s first-principles playbook — Nimisha Sureka</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,20,1;9..144,600,20,1&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Nimisha Sureka, back to homepage"><span class="brand-mark">ns<span class="brand-dot">.</span></span><span class="brand-name">Nimisha Sureka</span></a>
+      <nav class="nav" aria-label="Main navigation"><a href="../index.html#work">Projects</a><a href="../index.html#story">Story</a><a href="../index.html#learn">Learning path</a><a href="../blog.html" aria-current="page">Blog</a><a href="../index.html#outside">Beyond work</a></nav>
+      <a class="header-contact" href="https://www.linkedin.com/in/nimishasureka/" target="_blank" rel="noopener noreferrer">Let's connect <span aria-hidden="true">↗</span></a>
+      <button class="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="../index.html#work">Projects</a><a href="../index.html#story">Story</a><a href="../index.html#learn">Learning path</a><a href="../blog.html" aria-current="page">Blog</a><a href="../index.html#outside">Beyond work</a></nav>
+  </header>
+  <main id="main">
+    <header class="article-hero"><div class="container"><p class="section-kicker">PEOPLE ANALYTICS / NIMISHA SUREKA</p><h1>Scaling an engineering org from 150 to 400 people: an HRBP’s first-principles playbook</h1><p class="article-deck">I built a fictional engineering org growing from 152 to 400 and asked what I would look at first as its People partner. Span of control and the manager bench come before any rating curve or past playbook I would copy.</p><div class="article-meta"><span>December 9, 2026</span><span>8 min read</span></div><figure class="article-feature"><img src="../images/blog-scaling-org.svg" alt="Three panels show span of control, a manager bench, and a shared performance bar" /></figure></div></header>
+    <article class="article-body"><div class="container">
+      <p>I have spent about ten years in HR, most recently in global employee experience at Silicon Labs, where I have also run Insights Discovery and other culture trainings. Earlier, at Accenture, I worked on attrition analytics for about 1,200 employees, and we brought attrition down by 5%. What stayed with me from all of it: a program that worked somewhere else says very little about whether it will work <em>here</em>.</p>
+      <p>So I practiced the work I would want to do as a People partner to an Engineering, Product and Design (EPD) group about to grow fast. I built a fictional org of 152 people growing to 400 in two years, and asked what I would look at first, what I would recommend, and what I would refuse to copy.</p>
+      <blockquote>
+        <p><strong>A note on the data:</strong> everything in this post and in my Kaggle notebook is <strong>fictional</strong>. I generated the people, teams and ratings with a script, and built in problems on purpose so there was something to find. The numbers show a <em>way of thinking</em>, not facts about any real company. To be straight about it: this shows how I would approach the work. I am not claiming to have scaled an org from 150 to 400 myself. The full analysis notebook will be linked here soon.</p>
+      </blockquote>
+      <h2>Start with why the team works the way it does</h2>
+      <p>Growth creates structure by accident: someone picks up more reports, a team stays unmanaged “for now”, and nobody revisits it. So my first question is simple: <strong>how many people report to each manager?</strong> That is span of control. My working rule for engineering is 6 to 8 reports as healthy, 9 to 10 as stretched, 11 or more as overloaded. It is a rule of thumb to test with leaders, not a law.</p>
+      <p>In the fictional org, three engineering managers had 12, 13 and 14 reports. The VP of Engineering had 15 direct reports, because nine managers <em>and</em> a whole team without a manager reported straight to them. That last one matters most. A leader with 15 direct reports cannot coach any of them, and coaching managers is what decides whether growth goes well.</p>
+      <figure class="article-chart">
+        <img src="../images/blog-scaling-span-of-control.webp" width="1081" height="616" alt="Bar chart of direct reports for each manager in a fictional org. Engineering leadership has 15, Core Services 14, Web App 13, and Integrations 12, all marked overloaded. Three managers are stretched at 10. Most others sit in a healthy range of 6 to 8. Product leadership has 3 and Design leadership has 2, marked narrow." loading="lazy" />
+        <figcaption>Direct reports by manager in the fictional org. Red means overloaded (11 or more).</figcaption>
+      </figure>
+      <p>So my first recommendation is about the top, not the bottom: add a director layer. Then split the overloaded teams, starting where a ready person already sits on that team, because a split is easiest when the new manager knows the people.</p>
+      <h2>A simple model for “how many managers?”</h2>
+      <p>I need a model that gives leaders a number to argue with. Assume a manager has seven reports, a director has six managers, and a function gets a director layer once it has more than eight manager reports. That gives roughly 50 managers at 400 people, against 14 today. Change the span to 8 and it drops to 44. That is the assumption leaders will push on, so I show how much it moves.</p>
+      <p>The better question is where those managers come from. My rule is short:</p>
+      <ul>
+        <li><strong>Promote</strong> when someone is ready now, or will be within a couple of quarters, and the team trusts them.</li>
+        <li><strong>Hire</strong> when the seat is a layer nobody here has done (the first directors) or when nobody is ready.</li>
+        <li><strong>Never promote just because a seat is empty.</strong></li>
+      </ul>
+      <p>In the fictional data only two people were ready to manage today and about six more were a year away. If nothing changes, my model has us hiring 24 managers from outside over two years. If we build the bench on purpose from the first quarter, with development plans and stretch scopes, that falls to 8. The bench is the biggest lever, and it costs far less than an outside hire.</p>
+      <figure class="article-chart">
+        <img src="../images/blog-scaling-manager-bench.webp" width="1098" height="539" alt="Two stacked bar charts of new manager seats per quarter in a fictional org. If nothing is done about the bench, outside hires dominate and total 24 over two years. If the bench is built on purpose, internal promotions fill most seats and outside hires fall to 8, with a late spike when Product and Design need a director layer." loading="lazy" />
+        <figcaption>Outside hires versus promotions over two years, if the bench is left alone or built on purpose. Fictional data.</figcaption>
+      </figure>
+      <p>Also watch the share of manager seats filled in the past year. In my model it runs from a third to about 60%. When half your managers are new at once, the limit on growth is not hiring. It is how much coaching you can give.</p>
+      <h2>The performance bar: look at the raters before the people</h2>
+      <p>If the bar is high, a “4” has to mean the same thing on every team. Otherwise promotions reflect who your manager is, not what you did. Before a calibration meeting I check three things:</p>
+      <ol>
+        <li><strong>Is a rater lenient or harsh?</strong> I work out the rating each person would be expected to get for their level and tenure, then measure how far a manager’s ratings sit from that. A z-score turns the gap into “how surprising is this?”. Around zero is normal. Beyond 2 is worth a question. Beyond 3 is a strong signal.</li>
+        <li><strong>Does a rater give everyone the same score?</strong> One fictional manager with 14 reports gave 93% of them a 3. That is not a verdict on the manager. It is what happens when someone is too stretched to tell people apart. The span problem and the rating problem were the same problem.
+          <figure class="article-chart">
+            <img src="../images/blog-scaling-rating-mix.webp" width="1093" height="586" alt="Stacked bar chart of the share of ratings 1 through 5 given by each manager in a fictional org. One manager’s bar is almost entirely a 3. Another skews high, toward 4s and 5s. Another gives more 1s and 2s." loading="lazy" />
+            <figcaption>How each manager’s ratings are spread. One bar is almost entirely a 3. Fictional data.</figcaption>
+          </figure>
+        </li>
+        <li><strong>Are there gaps between groups?</strong> I found modest gaps in average rating by gender and by location, but with 152 people the uncertainty was wide and the confidence intervals included zero. My answer is neither “problem” nor “no problem”. It goes on the agenda as a question, and I keep measuring as the group grows.
+          <figure class="article-chart">
+            <img src="../images/blog-scaling-rating-gaps.webp" width="998" height="474" alt="Plot of rating gaps in a fictional org for women versus men, remote US versus the SF Bay Area, and New York versus the SF Bay Area. Each comparison shows a raw gap and an adjusted gap. Every 95 percent confidence interval crosses zero." loading="lazy" />
+            <figcaption>Gaps in average rating by group. Every confidence interval includes zero. Fictional data.</figcaption>
+          </figure>
+        </li>
+      </ol>
+      <p>A caution I repeat in the notebook: with a dozen raters, one will cross 2 by pure chance. These numbers start conversations. They are never evidence against a person.</p>
+      <p><strong>The meeting itself.</strong> I would review the exceptions, not everyone: people rated at the extremes, plus people rated far from expectation by a flagged rater. In the fictional org that was 38 of 152. Managers bring two lines of evidence per person, and we agree what a 3 and a 4 look like at each level before any names come up.</p>
+      <h2>The conversation that decides it</h2>
+      <p>Numbers find the problem. A conversation fixes it. Here is a fictional scene.</p>
+      <p><em>Priya has been an engineering manager for nine months. Dev, one of her senior engineers, is technically strong. But in design reviews he talks over teammates, and two junior engineers have stopped bringing ideas. Priya has avoided saying anything for two months. She comes to me before her one-to-one.</em></p>
+      <p><strong>Why this is hard.</strong> Criticism can land as a threat to someone’s standing, not just a comment about a task. David Rock’s SCARF model lists status as one of the things people protect most. When the brain reads a threat, the response is fight or flight: arguing, shutting down, or agreeing fast and changing nothing. Dev’s defensiveness is not a character flaw. It is what feedback feels like when it lands as an attack. Amy Edmondson’s work on psychological safety makes the point from the team side: people take interpersonal risks only when they believe they will not be punished for them. Priya’s job is to lower the threat without lowering the bar.</p>
+      <p><strong>What I coach, in the moment:</strong></p>
+      <ol>
+        <li><strong>Describe the behavior, not the person.</strong> I ask Priya to use the situation, behavior, impact model from the Center for Creative Leadership. Not “you are dismissive”. Instead: <em>“In Tuesday’s design review (situation), you spoke over Sam twice while he explained the caching approach (behavior). He stopped contributing for the rest of the meeting, and we missed his concern about load (impact).”</em> It is specific and observable. Dev can only respond to what happened.</li>
+        <li><strong>Open with the shared goal.</strong> <em>“You are one of our strongest engineers, and I want the team to get the full benefit of that.”</em> This is not flattery. It tells Dev his standing is not under attack.</li>
+        <li><strong>Ask, then listen.</strong> <em>“How did that meeting look from your side?”</em> If Dev explains instead of arguing, Priya learns something she did not know. If he gets defensive, she does not escalate. She restates the behavior calmly and moves on to the ask.</li>
+        <li><strong>Make the ask concrete.</strong> <em>“In the next three reviews, let others finish, and ask one question before giving your view.”</em> A vague request produces vague change.</li>
+        <li><strong>Follow up fast.</strong> A short note after the next review naming what improved matters more than the first talk.</li>
+      </ol>
+      <p>My test for Priya: <em>could Dev repeat back what I asked him to do, and why?</em> If not, the conversation was comfortable and ineffective.</p>
+      <h2>Where AI helps, and where it should not</h2>
+      <p>I use AI like a very fast analyst who has never met our people. It is good at pulling spans and tenure from the HR system, drafting the one-page calibration pre-read, spotting outliers, and answering “what if the span is 8?” in minutes. It should not decide who is ready to manage, set a rating, promotion or pay outcome, or explain <em>why</em> a rater is an outlier. That judgment, and the conversation with Dev, stay human.</p>
+      <h2>What I would refuse to copy</h2>
+      <ul>
+        <li><strong>A forced rating curve.</strong> It answers a question nobody asked. The real question is whether the evidence is the same across teams.</li>
+        <li><strong>My own past playbooks.</strong> The surest way to be wrong is to arrive with the answer. The notebook starts with what the data says about <em>this</em> org and states what would change my mind.</li>
+      </ul>
+      <p>All of it is checkable. The full analysis notebook will be linked here soon.</p>
+      <p><em>If you scale engineering teams and disagree with any of this, I would like to hear which part. That is how I find where my reasoning is weakest.</em></p>
+      <div class="article-end"><a class="arrow-link" href="../blog.html">Back to the blog <span aria-hidden="true">↗</span></a></div>
+    </div></article>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="../index.html">Nimisha Sureka<span>.</span></a><p>An independent space for work, ideas, and everything in between.</p></div><div class="footer-links"><a href="../blog.html">All writing ↗</a><a href="#top">Back to top ↑</a></div><span class="copyright">© <span id="year">2026</span> Nimisha Sureka</span></div></footer>
+  <script src="../script.js"></script>
+</body>
+</html>
