@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">Overtime and attrition</title>
+  <desc id="desc">Two groups of people sit beside bars that compare a higher attrition rate with overtime and a lower rate without it.</desc>
+  <rect width="600" height="400" fill="#d9e7d7"/>
+  <circle cx="78" cy="328" r="120" fill="#f4d6a0"/>
+  <circle cx="530" cy="62" r="96" fill="#cab7e7"/>
+  <path d="m86 58 7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#f27d6b"/>
+  <rect x="78" y="78" width="444" height="248" rx="20" fill="#fffdf8" stroke="#214b3d" stroke-width="7"/>
+  <path d="M81 122h438" stroke="#214b3d" stroke-width="7"/>
+  <circle cx="104" cy="100" r="6" fill="#f27d6b"/><circle cx="124" cy="100" r="6" fill="#ebc76f"/><circle cx="144" cy="100" r="6" fill="#83b990"/>
+  <g fill="#214b3d" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">
+    <text x="168" y="158">OVERTIME</text>
+    <text x="168" y="248">NO OVERTIME</text>
+  </g>
+  <rect x="168" y="168" width="250" height="22" rx="11" fill="#f6d2c6"/>
+  <rect x="168" y="168" width="188" height="22" rx="11" fill="#f27d6b"/>
+  <rect x="168" y="258" width="250" height="22" rx="11" fill="#e3efe4"/>
+  <rect x="168" y="258" width="78" height="22" rx="11" fill="#6ea884"/>
+  <g fill="#214b3d">
+    <circle cx="430" cy="168" r="16"/>
+    <circle cx="458" cy="168" r="16"/>
+    <circle cx="444" cy="148" r="16"/>
+    <circle cx="430" cy="268" r="16" fill="#6ea884"/>
+    <circle cx="458" cy="268" r="16" fill="#6ea884"/>
+  </g>
+  <path d="m520 286 7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="#f27d6b"/>
+</svg>

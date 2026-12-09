@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f2e9" />
+  <meta name="description" content="I separated an attrition question into prediction and causation, then tested whether overtime is a lever that works. On fictional IBM data, a simple model held up, and matching suggested overtime roughly triples the risk." />
+  <title>Overtime triples attrition risk: what a causal study taught me about predicting who leaves — Nimisha Sureka</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,20,1;9..144,600,20,1&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Nimisha Sureka, back to homepage"><span class="brand-mark">ns<span class="brand-dot">.</span></span><span class="brand-name">Nimisha Sureka</span></a>
+      <nav class="nav" aria-label="Main navigation"><a href="../index.html#work">Projects</a><a href="../index.html#story">Story</a><a href="../index.html#learn">Learning path</a><a href="../blog.html" aria-current="page">Blog</a><a href="../index.html#outside">Beyond work</a></nav>
+      <a class="header-contact" href="https://www.linkedin.com/in/nimishasureka/" target="_blank" rel="noopener noreferrer">Let's connect <span aria-hidden="true">↗</span></a>
+      <button class="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="../index.html#work">Projects</a><a href="../index.html#story">Story</a><a href="../index.html#learn">Learning path</a><a href="../blog.html" aria-current="page">Blog</a><a href="../index.html#outside">Beyond work</a></nav>
+  </header>
+  <main id="main">
+    <header class="article-hero"><div class="container"><p class="section-kicker">PEOPLE ANALYTICS / NIMISHA SUREKA</p><h1>Overtime triples attrition risk: what a causal study taught me about predicting who leaves</h1><p class="article-deck">I separated an attrition question into prediction and causation, then tested whether overtime is a lever that works. On fictional IBM data, a simple model held up, and matching suggested overtime roughly triples the risk.</p><div class="article-meta"><span>December 9, 2026</span><span>5 min read</span></div><figure class="article-feature"><img src="../images/blog-overtime-attrition.svg" alt="Two groups of people beside bars comparing attrition with overtime and without it" /></figure></div></header>
+    <article class="article-body"><div class="container">
+      <p>Every HR leader I’ve worked with has asked some version of the same question: <em>“Who is going to leave, and what can we do about it?”</em> Early in my career at Accenture, I worked on attrition analytics for about 1,200 employees, and we brought attrition down by 5%. What stayed with me was less the model and more the conversation afterward. Leaders didn’t want a list of names. They wanted to know <strong>which levers actually work</strong>.</p>
+      <p>So for this portfolio project I split the problem into the two questions it really contains:</p>
+      <ol>
+        <li><strong>Prediction:</strong> can we tell, reasonably well, who is at higher risk?</li>
+        <li><strong>Causation:</strong> if we change something (here, overtime), does attrition actually go down?</li>
+      </ol>
+      <p>Those questions need different tools. Mixing them up is one of the most common mistakes I see in people analytics.</p>
+      <blockquote>
+        <p><strong>A note on the data:</strong> I used IBM’s public HR Analytics Attrition dataset on Kaggle: 1,470 employees, 16% attrition. It’s <strong>fictional data created by IBM data scientists</strong>, so treat the numbers as an illustration of the method, not as facts about any real company. All the code is in my Kaggle notebook. The full analysis notebook will be linked here soon.</p>
+      </blockquote>
+      <h2>Part 1: Predicting who might leave</h2>
+      <p>I built two models: a plain logistic regression and a gradient-boosted model (LightGBM). I evaluated both with repeated, stratified 5-fold cross-validation. All preprocessing happens inside each fold, so the model never “sees” the test data while training.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">ROC-AUC</th><th scope="col">PR-AUC</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Logistic regression</td><td>0.826 ± 0.031</td><td>0.596 ± 0.054</td></tr>
+            <tr><td>Gradient boosting</td><td>0.824 ± 0.033</td><td>0.597 ± 0.064</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In plain English, the model ranks a leaver above a stayer about 82% of the time. PR-AUC matters because only 16% of employees leave, so a random guess would score about 0.16. <strong>The simple model was just as good as the fancy one.</strong> For HR, that’s great news: explainable beats opaque when you have to defend a decision to a works council or an employee.</p>
+      <p><strong>What drove the predictions</strong> (permutation importance; SHAP agreed): <strong>overtime</strong>, <strong>monthly income</strong>, <strong>stock option level</strong>, <strong>job satisfaction</strong> and <strong>environment satisfaction</strong>. The raw rates tell the story:</p>
+      <ul>
+        <li>30% of employees on overtime left, vs 10% of those who weren’t.</li>
+        <li>29% of people earning under $3k a month left, vs 6% of those earning over $12k.</li>
+        <li>24% of people with no stock options left, vs 8–9% of those with some.</li>
+      </ul>
+      <p>But a predictive driver is not a cause. Overtime might simply co-occur with junior roles, low pay or particular departments. That’s where Part 2 comes in.</p>
+      <h2>Part 2: Does overtime <em>cause</em> attrition?</h2>
+      <p>I used <strong>propensity-score matching</strong>. For each of the 416 employees working overtime, I found up to five colleagues who don’t work overtime but look the same on everything that could drive both overtime and leaving: role, level, department, pay, tenure, age, gender, marital status, travel, commute distance and stock options. Then I compared attrition between the two groups.</p>
+      <p>The most important decision was <strong>what <em>not</em> to match on</strong>. Satisfaction and work-life balance scores are probably <em>consequences</em> of overtime. Matching on them would hide part of the very effect I was trying to measure. Writing that causal story down in plain words (confounders, mediators, assumptions) was the most HR-heavy part of the whole project.</p>
+      <p><strong>Results:</strong></p>
+      <ul>
+        <li><strong>Balance check:</strong> after matching, all 32 covariates were balanced. The largest standardized difference dropped from 0.12 to 0.03; the usual bar is 0.10.</li>
+        <li><strong>Effect:</strong> overtime raised attrition by <strong>20 percentage points</strong> (30.5% vs 10.2%), with a <strong>95% bootstrap confidence interval of 14.9 to 25.3 points</strong>. That’s roughly 3x the risk.</li>
+        <li><strong>Sensitivity:</strong> to explain this away, a hidden factor would have to triple the odds of both overtime and leaving (E-value 5.4). It would also have to make matched employees differ by 2.65x in their odds of overtime (Rosenbaum bound). That’s fairly robust, but not proof.</li>
+        <li><strong>Training</strong> (3+ sessions a year) showed a 4.5-point <em>lower</em> attrition, but the interval touched zero. Honest answer: inconclusive.</li>
+      </ul>
+      <p>Let me be clear about the limits. This is <strong>observational data</strong>. Manager quality, team culture and overtime pay rules aren’t in the dataset, and they could matter. The right next step in a real company is a <strong>pilot</strong>: reduce overtime in a few teams, keep comparison teams, and measure.</p>
+      <h2>Part 3: Is the model fair?</h2>
+      <p>I checked the predictive model across gender and age bands, using a scenario where HR flags the top 16% of risk scores for a supportive conversation.</p>
+      <ul>
+        <li><strong>Gender:</strong> small gaps. Selection rates were 14.8% (women) vs 17.0% (men), and the true-positive rate differed by about 5 points.</li>
+        <li><strong>Age:</strong> big gaps. 36% of under-30s get flagged vs 8% of 40–49s. The model catches 74% of young leavers but only 22% of leavers over 50.</li>
+      </ul>
+      <p>Much of this mirrors real differences in base rates; younger employees leave more in this data. But it’s exactly why <strong>risk scores should never drive individual decisions</strong> about pay, promotion or performance. In the US, workers 40+ are a protected class. Dropping age and gender from the model barely changed accuracy (ROC-AUC 0.82), which is worth knowing when you’re choosing features.</p>
+      <h2>What HR leaders should take away</h2>
+      <ol>
+        <li><strong>Separate “who” from “why.”</strong> Prediction tells you where to look. Causal methods tell you which lever to pull.</li>
+        <li><strong>Overtime is a retention KPI.</strong> Track it like you track engagement.</li>
+        <li><strong>Simple models are enough.</strong> Spend the effort on causal reasoning and fairness, not on squeezing out another 0.01 of AUC.</li>
+        <li><strong>Use scores to support people, never to penalize them.</strong> Act at the group level, hold voluntary stay conversations, keep a human in the loop, and re-audit for fairness on every retrain.</li>
+      </ol>
+      <p>Prediction and causation answer different questions, and this project was my way of practicing both. I’d love to hear how your teams separate prediction from causation in people decisions.</p>
+      <p><em>All data is public and fictional; no employer data was used.</em></p>
+      <div class="article-end"><a class="arrow-link" href="../blog.html">Back to the blog <span aria-hidden="true">↗</span></a></div>
+    </div></article>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="../index.html">Nimisha Sureka<span>.</span></a><p>An independent space for work, ideas, and everything in between.</p></div><div class="footer-links"><a href="../blog.html">All writing ↗</a><a href="#top">Back to top ↑</a></div><span class="copyright">© <span id="year">2026</span> Nimisha Sureka</span></div></footer>
+  <script src="../script.js"></script>
+</body>
+</html>
