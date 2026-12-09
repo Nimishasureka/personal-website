@@ -1,6 +1,15 @@
 // Newest first. Add each future on-site article here after creating its page.
 window.NIMISHA_BLOG_POSTS = [
   {
+    title: 'Overtime triples attrition risk: what a causal study taught me about predicting who leaves',
+    summary: 'I separated an attrition question into prediction and causation, then tested whether overtime is a lever that works. On fictional IBM data, a simple model held up, and matching suggested overtime roughly triples the risk.',
+    category: 'People Analytics',
+    dateDisplay: 'December 9, 2026',
+    cover: 'images/blog-overtime-attrition.svg',
+    coverAlt: 'Two groups of people beside bars comparing attrition with overtime and without it',
+    url: 'blog/overtime-attrition-causal-study.html'
+  },
+  {
     title: 'Making leadership learning stick',
     featured: true,
     summary: 'How I used AI to build a tool that helps managers revisit leadership lessons and turn reflection into a practical plan.',
