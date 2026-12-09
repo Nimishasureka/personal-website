@@ -136,3 +136,4 @@
 .article-body tbody tr:last-child td{border-bottom:0}
 .article-body h2 em{font-style:italic;padding-right:.12em}
 @media(max-width:760px){.article-body th,.article-body td{padding:10px 8px}.article-body table{font-size:.9em}}
+.article-body .article-chart{margin:.2em 0 1.7em;max-width:100%}.article-body .article-chart img{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:12px}.article-body .article-chart figcaption{margin-top:10px;color:#61766b;font-size:14px;line-height:1.45}

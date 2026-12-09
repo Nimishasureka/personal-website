@@ -1,6 +1,15 @@
 // Newest first. Add each future on-site article here after creating its page.
 window.NIMISHA_BLOG_POSTS = [
   {
+    title: 'Scaling an engineering org from 150 to 400 people: an HRBP’s first-principles playbook',
+    summary: 'I built a fictional engineering org growing from 152 to 400 and asked what I would look at first as its People partner. Span of control and the manager bench come before any rating curve or past playbook I would copy.',
+    category: 'People Analytics',
+    dateDisplay: 'December 9, 2026',
+    cover: 'images/blog-scaling-org.svg',
+    coverAlt: 'Three panels for span of control, a manager bench, and a shared performance bar',
+    url: 'blog/scaling-an-engineering-org.html'
+  },
+  {
     title: 'Overtime triples attrition risk: what a causal study taught me about predicting who leaves',
     summary: 'I separated an attrition question into prediction and causation, then tested whether overtime is a lever that works. On fictional IBM data, a simple model held up, and matching suggested overtime roughly triples the risk.',
     category: 'People Analytics',
