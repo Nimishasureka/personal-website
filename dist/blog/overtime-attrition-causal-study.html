@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f6f2e9" />
-  <meta name="description" content="I separated an attrition question into prediction and causation, then tested whether overtime is a lever that works. On fictional IBM data, a simple model held up, and matching suggested overtime roughly triples the risk." />
+  <meta name="description" content="HR teams often ask who will leave, and what they can change. In this study, people on overtime were about 3 times as likely to leave as similar people who were not. A risk list shows where to look, but it does not show which change will help." />
   <title>Overtime triples attrition risk: what a causal study taught me about predicting who leaves — Nimisha Sureka</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,22 +24,57 @@
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="../index.html#work">Projects</a><a href="../index.html#story">Story</a><a href="../index.html#learn">Learning path</a><a href="../blog.html" aria-current="page">Blog</a><a href="../index.html#outside">Beyond work</a></nav>
   </header>
   <main id="main">
-    <header class="article-hero"><div class="container"><p class="section-kicker">PEOPLE ANALYTICS / NIMISHA SUREKA</p><h1>Overtime triples attrition risk: what a causal study taught me about predicting who leaves</h1><p class="article-deck">I separated an attrition question into prediction and causation, then tested whether overtime is a lever that works. On fictional IBM data, a simple model held up, and matching suggested overtime roughly triples the risk.</p><div class="article-meta"><span>December 9, 2026</span><span>5 min read</span></div><figure class="article-feature"><img src="../images/blog-overtime-attrition.svg" alt="Two groups of people beside bars comparing attrition with overtime and without it" /></figure></div></header>
+    <header class="article-hero"><div class="container"><p class="section-kicker">PEOPLE ANALYTICS / NIMISHA SUREKA</p><h1>Overtime triples attrition risk: what a causal study taught me about predicting who leaves</h1><p class="article-deck">HR teams often ask who will leave, and what they can change. In this study, people on overtime were about 3 times as likely to leave as similar people who were not. A risk list shows where to look, but it does not show which change will help.</p><div class="article-meta"><span>December 9, 2026</span><span>9 min read</span></div><figure class="article-feature"><img src="../images/blog-overtime-attrition.svg" alt="Two groups of people beside bars comparing attrition with overtime and without it" /><figcaption class="article-caption">This picture compares a higher leaving rate on overtime with a lower leaving rate with no overtime.</figcaption></figure></div></header>
     <article class="article-body"><div class="container">
-      <p>Every HR leader I’ve worked with has asked some version of the same question: <em>“Who is going to leave, and what can we do about it?”</em> Early in my career at Accenture, I worked on attrition analytics for about 1,200 employees, and we brought attrition down by 5%. What stayed with me was less the model and more the conversation afterward. Leaders didn’t want a list of names. They wanted to know <strong>which levers actually work</strong>.</p>
-      <p>So for this portfolio project I split the problem into the two questions it really contains:</p>
-      <ol>
-        <li><strong>Prediction:</strong> can we tell, reasonably well, who is at higher risk?</li>
-        <li><strong>Causation:</strong> if we change something (here, overtime), does attrition actually go down?</li>
-      </ol>
-      <p>Those questions need different tools. Mixing them up is one of the most common mistakes I see in people analytics.</p>
+      <h2>Key takeaways</h2>
+      <ul>
+        <li>A simple scoring tool ranked a person who left above a person who stayed about 82% of the time. A more complex tool scored about the same.</li>
+        <li>30% of people on overtime left. 10% of people with no overtime left.</li>
+        <li>After I compared similar people, overtime raised leaving by 20 percentage points (30.5% vs 10.2%).</li>
+        <li>If I repeat that comparison, the gap usually falls between 14.9 and 25.3 points.</li>
+        <li>Use a risk score to offer support. Do not use it to set pay, block a promotion, or judge performance.</li>
+      </ul>
+
+      <h2>The question</h2>
+      <p>Every HR leader I have worked with asks the same kind of question. Who will leave? What can we do about it?</p>
+      <p>People leaving the company is called attrition. I use “leave” for that idea in the rest of this post.</p>
+      <p>Early in my career at Accenture, I studied leaving for about 1,200 employees. We cut leaving by 5%.</p>
+      <p>Leaders did not remember the scoring tool. They did not want a list of names. They wanted to know which changes actually work.</p>
+      <p>This project asks two different questions.</p>
+      <p><strong>Who is at higher risk?</strong> That is a prediction. A prediction is a risk list. It does not tell you what to change.</p>
+      <p><strong>If we cut overtime, do fewer people leave?</strong> That is a cause (causation). A cause means the change itself moves the result.</p>
+      <p>Two facts can show up together and still not cause each other (correlation). Ice cream sales and sunburn both rise in summer. Ice cream does not cause sunburn. Hot weather causes both.</p>
+      <p>These two questions need different tools. Mixing them up is a common mistake when HR uses people data to guide decisions (people analytics).</p>
+
+      <h2>What I did</h2>
       <blockquote>
-        <p><strong>A note on the data:</strong> I used IBM’s public HR Analytics Attrition dataset on Kaggle: 1,470 employees, 16% attrition. It’s <strong>fictional data created by IBM data scientists</strong>, so treat the numbers as an illustration of the method, not as facts about any real company. All the code is in my Kaggle notebook. The full analysis notebook will be linked here soon.</p>
+        <p><strong>A note on the data:</strong> I used IBM’s public HR Analytics Attrition dataset on Kaggle. The file has 1,470 employees. 16% of them left. IBM data scientists made this data up. It is not a real company (fictional data). Read the numbers as a way to see the method. Do not read them as facts about a real employer. All the code is in my Kaggle notebook. The full analysis notebook will be linked here soon.</p>
       </blockquote>
-      <h2>Part 1: Predicting who might leave</h2>
-      <p>I built two models: a plain logistic regression and a gradient-boosted model (LightGBM). I evaluated both with repeated, stratified 5-fold cross-validation. All preprocessing happens inside each fold, so the model never “sees” the test data while training.</p>
+      <p>I built two scoring tools. I wanted to know if a complex tool beats a simple one.</p>
+      <p>The simple tool turns facts about a person into one risk score (logistic regression).</p>
+      <p>The complex tool builds many small rules and adds them up (gradient boosting, LightGBM).</p>
+      <p>I tested both tools the same way.</p>
+      <p>I split the people into 5 groups. Each group kept the same share of people who leave (stratified).</p>
+      <p>I trained the tool on 4 groups. I tested it on the group I held out. I rotated the test until every group had been the test once. I then repeated that whole cycle (repeated, stratified 5-fold cross-validation).</p>
+      <p>I prepared the facts inside each test, not before it (preprocessing). The tool never saw the test people while it learned.</p>
+      <p>A higher leaving rate on overtime is not yet a cause. People on overtime may also be junior, lower paid, or in a busy department. Those other facts can push people into overtime and push them to leave (confounders).</p>
+      <p>Here is a small example. A junior role can come with more overtime. The same role can come with a higher chance of leaving. If I ignore the role, I may blame overtime for a gap that the role explains.</p>
+      <p>So I paired people. For each of the 416 employees on overtime, I found up to five colleagues who do not work overtime.</p>
+      <p>Those colleagues look the same on the facts that can drive both overtime and leaving. I then compared leaving in the two groups (propensity-score matching).</p>
+      <p>I matched on these facts:</p>
+      <ul>
+        <li>role, level, and department</li>
+        <li>pay and time at the company (tenure)</li>
+        <li>age, gender, and marital status</li>
+        <li>travel, commute distance, and stock options</li>
+      </ul>
+      <p>The important choice was what <em>not</em> to match on. How people feel about the job, and their work-life balance, are probably results of overtime. They are not causes of overtime (mediators). If I match on those scores, I hide part of the overtime effect I want to measure.</p>
+
+      <h2>What I found</h2>
+      <p>HR leaders ask a fair question. Can I trust this list? The scores below answer that. A higher score is better.</p>
       <div class="table-scroll">
         <table>
+          <caption>ROC-AUC shows how often a person who left ranks above a person who stayed. PR-AUC is a second score. It matters more when few people leave.</caption>
           <thead>
             <tr><th scope="col">Model</th><th scope="col">ROC-AUC</th><th scope="col">PR-AUC</th></tr>
           </thead>
@@ -49,41 +84,83 @@
           </tbody>
         </table>
       </div>
-      <p>In plain English, the model ranks a leaver above a stayer about 82% of the time. PR-AUC matters because only 16% of employees leave, so a random guess would score about 0.16. <strong>The simple model was just as good as the fancy one.</strong> For HR, that’s great news: explainable beats opaque when you have to defend a decision to a works council or an employee.</p>
-      <p><strong>What drove the predictions</strong> (permutation importance; SHAP agreed): <strong>overtime</strong>, <strong>monthly income</strong>, <strong>stock option level</strong>, <strong>job satisfaction</strong> and <strong>environment satisfaction</strong>. The raw rates tell the story:</p>
+      <p>In plain words, the tool ranks a person who left above a person who stayed about 82% of the time. That is what ROC-AUC measures. The ± value is how far the score moved when I repeated the test.</p>
+      <p>PR-AUC matters because only 16% of employees leave. A random guess would score about 0.16.</p>
+      <p><strong>The simple tool was just as good as the complex one.</strong> That is useful in HR. You can explain a simple score to an employee. You can also explain it to a worker group that reviews people decisions (a works council).</p>
+      <p><strong>Which facts drove the scores?</strong> I mixed up one fact at a time and watched the score get worse (permutation importance). A second check agreed (SHAP). SHAP shows how much each fact pushed one person’s score up or down.</p>
+      <p>Five facts drove the scores:</p>
       <ul>
-        <li>30% of employees on overtime left, vs 10% of those who weren’t.</li>
+        <li>overtime</li>
+        <li>monthly pay (monthly income)</li>
+        <li>company shares (stock option level)</li>
+        <li>how much people like the job (job satisfaction)</li>
+        <li>how people feel about the workplace (environment satisfaction)</li>
+      </ul>
+      <p>The plain rates tell the same story.</p>
+      <ul>
+        <li>30% of employees on overtime left, vs 10% of those who were not.</li>
         <li>29% of people earning under $3k a month left, vs 6% of those earning over $12k.</li>
         <li>24% of people with no stock options left, vs 8–9% of those with some.</li>
       </ul>
-      <p>But a predictive driver is not a cause. Overtime might simply co-occur with junior roles, low pay or particular departments. That’s where Part 2 comes in.</p>
-      <h2>Part 2: Does overtime <em>cause</em> attrition?</h2>
-      <p>I used <strong>propensity-score matching</strong>. For each of the 416 employees working overtime, I found up to five colleagues who don’t work overtime but look the same on everything that could drive both overtime and leaving: role, level, department, pay, tenure, age, gender, marital status, travel, commute distance and stock options. Then I compared attrition between the two groups.</p>
-      <p>The most important decision was <strong>what <em>not</em> to match on</strong>. Satisfaction and work-life balance scores are probably <em>consequences</em> of overtime. Matching on them would hide part of the very effect I was trying to measure. Writing that causal story down in plain words (confounders, mediators, assumptions) was the most HR-heavy part of the whole project.</p>
-      <p><strong>Results:</strong></p>
+      <h3>Did overtime cause the leaving?</h3>
+      <p><strong>Did the two groups really look alike?</strong> After matching, all 32 covariates were balanced. A covariate is a background fact, such as pay or role. The largest gap dropped from 0.12 to 0.03. The usual bar is 0.10 (standardized difference). A number under 0.10 means the groups look alike enough to compare.</p>
+      <p><strong>What changed?</strong> Overtime raised leaving by 20 percentage points (30.5% vs 10.2%). I repeated the comparison on new samples of the same people (bootstrap). The 95% bootstrap confidence interval is 14.9 to 25.3 points. That range is where the gap usually falls if you repeat the test. That is roughly 3x the risk.</p>
+      <p><strong>Could a hidden fact explain this away?</strong> A hidden factor would have to triple the odds of both overtime and leaving (E-value 5.4). It would also have to make the matched employees differ by 2.65x in their odds of overtime (Rosenbaum bound). The result is fairly strong. It is not proof.</p>
+      <p><strong>What about training?</strong> People with 3+ training sessions a year showed a 4.5-point lower leaving rate. The interval touched zero. The honest answer is inconclusive. I cannot say that training caused the drop.</p>
+      <h3>Is the risk score fair?</h3>
+      <p>A useful score can still treat groups in different ways. I checked women and men. I also checked age bands.</p>
+      <p>In this test, HR flags the top 16% of risk scores. The reason for the flag is a supportive conversation. It is not a penalty.</p>
       <ul>
-        <li><strong>Balance check:</strong> after matching, all 32 covariates were balanced. The largest standardized difference dropped from 0.12 to 0.03; the usual bar is 0.10.</li>
-        <li><strong>Effect:</strong> overtime raised attrition by <strong>20 percentage points</strong> (30.5% vs 10.2%), with a <strong>95% bootstrap confidence interval of 14.9 to 25.3 points</strong>. That’s roughly 3x the risk.</li>
-        <li><strong>Sensitivity:</strong> to explain this away, a hidden factor would have to triple the odds of both overtime and leaving (E-value 5.4). It would also have to make matched employees differ by 2.65x in their odds of overtime (Rosenbaum bound). That’s fairly robust, but not proof.</li>
-        <li><strong>Training</strong> (3+ sessions a year) showed a 4.5-point <em>lower</em> attrition, but the interval touched zero. Honest answer: inconclusive.</li>
+        <li><strong>Gender:</strong> the gaps are small. The tool flagged 14.8% of women and 17.0% of men. That share is the selection rate. Among people who did leave, the share the tool had flagged differed by about 5 points. That share is the true-positive rate.</li>
+        <li><strong>Age:</strong> the gaps are big. The tool flagged 36% of under-30s and 8% of people age 40–49. It catches 74% of young leavers. It catches only 22% of leavers over 50.</li>
       </ul>
-      <p>Let me be clear about the limits. This is <strong>observational data</strong>. Manager quality, team culture and overtime pay rules aren’t in the dataset, and they could matter. The right next step in a real company is a <strong>pilot</strong>: reduce overtime in a few teams, keep comparison teams, and measure.</p>
-      <h2>Part 3: Is the model fair?</h2>
-      <p>I checked the predictive model across gender and age bands, using a scenario where HR flags the top 16% of risk scores for a supportive conversation.</p>
-      <ul>
-        <li><strong>Gender:</strong> small gaps. Selection rates were 14.8% (women) vs 17.0% (men), and the true-positive rate differed by about 5 points.</li>
-        <li><strong>Age:</strong> big gaps. 36% of under-30s get flagged vs 8% of 40–49s. The model catches 74% of young leavers but only 22% of leavers over 50.</li>
-      </ul>
-      <p>Much of this mirrors real differences in base rates; younger employees leave more in this data. But it’s exactly why <strong>risk scores should never drive individual decisions</strong> about pay, promotion or performance. In the US, workers 40+ are a protected class. Dropping age and gender from the model barely changed accuracy (ROC-AUC 0.82), which is worth knowing when you’re choosing features.</p>
-      <h2>What HR leaders should take away</h2>
+      <p>Much of this follows the real leaving rate in each group (base rates). Younger employees leave more in this data.</p>
+      <p>This is why a risk score should never make a decision about one person. Do not use it for pay. Do not use it for promotion. Do not use it for performance.</p>
+      <p>In the US, workers age 40+ are a group the law protects from unfair treatment (a protected class).</p>
+      <p>I took age and gender out of the tool. The ranking score barely changed (ROC-AUC 0.82). That is worth knowing when you choose which facts to include.</p>
+
+      <h2>What HR can do with this</h2>
       <ol>
-        <li><strong>Separate “who” from “why.”</strong> Prediction tells you where to look. Causal methods tell you which lever to pull.</li>
-        <li><strong>Overtime is a retention KPI.</strong> Track it like you track engagement.</li>
-        <li><strong>Simple models are enough.</strong> Spend the effort on causal reasoning and fairness, not on squeezing out another 0.01 of AUC.</li>
-        <li><strong>Use scores to support people, never to penalize them.</strong> Act at the group level, hold voluntary stay conversations, keep a human in the loop, and re-audit for fairness on every retrain.</li>
+        <li><strong>Separate “who” from “why.”</strong> A prediction tells you where to look. A cause test tells you which change to make.</li>
+        <li><strong>Track overtime the way you track engagement.</strong> Treat overtime as a retention measure you review on a schedule (a KPI).</li>
+        <li><strong>A simple tool is enough.</strong> Do not spend the effort to gain another 0.01 of AUC. Spend that effort on cause and on fairness.</li>
+        <li><strong>Use scores to support people. Do not use them to punish people.</strong> Act at group level. Offer stay conversations that people can decline. Keep a person in the decision. Check fairness again every time you rebuild the tool.</li>
       </ol>
-      <p>Prediction and causation answer different questions, and this project was my way of practicing both. I’d love to hear how your teams separate prediction from causation in people decisions.</p>
+      <p>A prediction and a cause answer different questions. This project was my way to practice both. I’d love to hear how your teams separate prediction from causation in people decisions.</p>
+
+      <h2>Limits to keep in mind</h2>
+      <p>I did not assign overtime to anyone. I only studied people who already had it (observational data). A strong pattern in watched data is still not a finished company policy.</p>
+      <p>Manager quality is not in the file. Team culture is not in the file. Overtime pay rules are not in the file. Any of those facts could matter.</p>
+      <p>The right next step in a real company is a small test (a pilot). Cut overtime in a few teams. Keep other teams as they are. Then measure who leaves.</p>
       <p><em>All data is public and fictional; no employer data was used.</em></p>
+
+      <h2>Words used in this post</h2>
+      <dl class="article-glossary">
+        <dt>Attrition</dt>
+        <dd>People leaving the company.</dd>
+        <dt>Correlation</dt>
+        <dd>Two facts that show up together. One may not cause the other.</dd>
+        <dt>Causation</dt>
+        <dd>A change in one fact that changes another fact.</dd>
+        <dt>Confounder</dt>
+        <dd>A third fact that can cause both overtime and leaving. A junior role is one example.</dd>
+        <dt>Propensity-score matching</dt>
+        <dd>Pairing each person on overtime with similar people who are not on overtime.</dd>
+        <dt>Logistic regression</dt>
+        <dd>A simple tool that turns facts about a person into one risk score.</dd>
+        <dt>Gradient boosting</dt>
+        <dd>A tool that adds up many small rules. LightGBM is one version of it.</dd>
+        <dt>ROC-AUC</dt>
+        <dd>How often the tool ranks a person who left above a person who stayed.</dd>
+        <dt>PR-AUC</dt>
+        <dd>A second ranking score. It matters more when few people leave.</dd>
+        <dt>SHAP</dt>
+        <dd>A check of how much each fact pushed one person’s score up or down.</dd>
+        <dt>Confidence interval</dt>
+        <dd>The range where the result usually falls if you repeat the test. Here, 14.9 to 25.3 points.</dd>
+        <dt>Fictional data</dt>
+        <dd>Data that IBM made up for practice. It is not data from a real employer.</dd>
+      </dl>
       <div class="article-end"><a class="arrow-link" href="../blog.html">Back to the blog <span aria-hidden="true">↗</span></a></div>
     </div></article>
   </main>

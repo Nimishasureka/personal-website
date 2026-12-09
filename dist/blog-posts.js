@@ -2,7 +2,7 @@
 window.NIMISHA_BLOG_POSTS = [
   {
     title: 'Overtime triples attrition risk: what a causal study taught me about predicting who leaves',
-    summary: 'I separated an attrition question into prediction and causation, then tested whether overtime is a lever that works. On fictional IBM data, a simple model held up, and matching suggested overtime roughly triples the risk.',
+    summary: 'HR teams often ask who will leave, and what they can change. In this study, people on overtime were about 3 times as likely to leave as similar people who were not. A risk list shows where to look, but it does not show which change will help.',
     category: 'People Analytics',
     dateDisplay: 'December 9, 2026',
     cover: 'images/blog-overtime-attrition.svg',

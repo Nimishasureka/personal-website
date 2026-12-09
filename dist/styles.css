@@ -136,3 +136,9 @@
 .article-body tbody tr:last-child td{border-bottom:0}
 .article-body h2 em{font-style:italic;padding-right:.12em}
 @media(max-width:760px){.article-body th,.article-body td{padding:10px 8px}.article-body table{font-size:.9em}}
+.article-caption{margin:12px 0 0;color:#61766b;font-size:15px;line-height:1.5}
+.article-feature figcaption.article-caption{margin:0;padding:14px 18px 16px;background:#fffdf8}
+.article-body caption{caption-side:bottom;text-align:left;padding-top:12px;color:#61766b;font-size:.85em;font-weight:500;letter-spacing:0;text-transform:none}
+.article-glossary{margin:0 0 1.6em;padding:6px 22px 18px;background:#f6f2e9;border-radius:12px}
+.article-glossary dt{font-weight:700;margin-top:.9em}
+.article-glossary dd{margin:.15em 0 0}
