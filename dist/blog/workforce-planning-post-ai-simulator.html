@@ -65,6 +65,11 @@
     .swatch-ld{background:#e7a090}
     .swatch-remain,.swatch-surplus{background:#d5e6d4}
     .swatch-over{background:#c44732}
+    .swatch-player{background:#f0c14d}
+    .swatch-coach{background:#d7ead6}
+    .article-body .wfp .wfp-lead-legend{margin-top:6px}
+    .article-body .wfp .wfp-lead-legend li{white-space:nowrap}
+    .wfp-lead-legend .swatch{box-shadow:inset 0 0 0 1px rgba(23,62,54,.28)}
     .article-body .wfp .wfp-cites{margin-top:16px;padding-top:4px;border-top:1px solid #e4ddd0}
     .article-body .wfp .wfp-cites li{padding:9px 0;border-top:1px solid #e4ddd0;font-size:14.5px;line-height:1.45;color:#354f43}
     .article-body .wfp .wfp-cites li:first-child{border-top:0}
@@ -256,6 +261,10 @@
                 </label>
               </div>
               <div class="wfp-chart" id="post-chart"></div>
+              <ul class="wfp-legend wfp-lead-legend" id="post-lead-legend" aria-label="Player-coach lead time split">
+                <li><i class="swatch swatch-player" aria-hidden="true"></i><span>Player (building):</span> <b id="lead-player-pct">60%</b></li>
+                <li><i class="swatch swatch-coach" aria-hidden="true"></i><span>Coach (managing):</span> <b id="lead-coach-pct">40%</b></li>
+              </ul>
               <p class="wfp-caption">Gold shading is the share of time a lead spends building. Coral dots are the top 25% of AI users. Dashed pods are token-powered.</p>
               <div class="wfp-bar" id="post-bar" role="img" aria-label=""></div>
               <ul class="wfp-legend" id="post-legend"></ul>
@@ -717,6 +726,8 @@
 
         document.getElementById('pre-chart').innerHTML = renderOrg('pre', m, chartWidth('pre-chart'));
         document.getElementById('post-chart').innerHTML = renderOrg('post', m, chartWidth('post-chart'));
+        text('lead-player-pct', m.tech + '%');
+        text('lead-coach-pct', (100 - m.tech) + '%');
 
         var preParts = [
           { key: 'people', label: 'People', amount: m.prePeople },
