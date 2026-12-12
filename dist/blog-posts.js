@@ -1,6 +1,15 @@
 // Newest first. Add each future on-site article here after creating its page.
 window.NIMISHA_BLOG_POSTS = [
   {
+    title: 'Workforce planning in the post-AI era: an interactive pre-AI vs. post-AI org and P&L simulator',
+    summary: 'AI is changing who we hire and how teams are shaped. I built a simulator so leaders can compare a traditional org with a flatter, AI-supported one and see the P&L.',
+    category: 'Workforce Planning',
+    dateDisplay: 'December 12, 2026',
+    cover: 'images/blog-workforce-simulator.svg',
+    coverAlt: 'A traditional pyramid of people beside a smaller flat team, with a simple budget bar underneath',
+    url: 'blog/workforce-planning-post-ai-simulator.html'
+  },
+  {
     title: 'Overtime triples attrition risk: what a causal study taught me about predicting who leaves',
     summary: 'I separated an attrition question into prediction and causation, then tested whether overtime is a lever that works. On fictional IBM data, a simple model held up, and matching suggested overtime roughly triples the risk.',
     category: 'People Analytics',

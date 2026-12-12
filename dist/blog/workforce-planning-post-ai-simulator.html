@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f2e9" />
+  <meta name="description" content="A hands-on simulator for comparing a traditional org with a flatter, AI-supported team, and seeing what that does to hiring and the P&amp;L." />
+  <title>Workforce planning in the post-AI era: an interactive pre-AI vs. post-AI org and P&amp;L simulator — Nimisha Sureka</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,20,1;9..144,600,20,1&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .article-body .wfp-shell{width:min(1120px,calc(100% - 40px));margin:6px auto 36px}
+    .wfp{background:#f6f2e9;border:1px solid #e4ddd0;border-radius:16px;padding:18px 18px 8px;color:#173e36;font-size:14px;line-height:1.45;box-shadow:0 12px 32px rgba(23,62,54,.06)}
+    .article-body .wfp p,.article-body .wfp h3,.article-body .wfp ul,.article-body .wfp ol{margin:0}
+    .article-body .wfp ul,.article-body .wfp ol{padding:0;list-style:none}
+    .article-body .wfp li{margin:0}
+    .wfp-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a65c47;margin-bottom:8px}
+    .wfp-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 28px;margin-bottom:16px}
+    .wfp-seg{display:inline-flex;flex-wrap:wrap;background:#efeae0;border-radius:999px;padding:4px;gap:2px}
+    .wfp-seg button,.wfp-presets button{font-family:inherit;cursor:pointer;border:0;color:#173e36;font-weight:700}
+    .wfp-seg button{background:transparent;border-radius:999px;padding:8px 14px;font-size:13px;line-height:1}
+    .wfp-seg button[aria-pressed="true"]{background:#173e36;color:#fffdf8}
+    .wfp-presets{display:flex;flex-wrap:wrap;gap:8px}
+    .wfp-presets button{background:#fffdf8;border:1.5px solid #173e36;border-radius:999px;padding:8px 12px;font-size:13px;line-height:1.2;white-space:nowrap}
+    .wfp-presets button[aria-pressed="true"]{background:#173e36;color:#fffdf8}
+    .wfp-presets button:hover{background:#e7efe4}
+    .wfp-presets button[aria-pressed="true"]:hover,.wfp-seg button[aria-pressed="true"]:hover{background:#265f52;color:#fffdf8}
+    .wfp-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+    .wfp-kpi{background:#fffdf8;border:1px solid #e4ddd0;border-radius:12px;padding:14px 14px 12px;min-width:0}
+    .wfp-kpi-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a65c47}
+    .wfp-metric{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(22px,2.3vw,32px);letter-spacing:-.04em;line-height:1.15;margin:8px 0 4px;color:#173e36}
+    .wfp-metric.is-danger{color:#b8432f}
+    .wfp-sub{font-size:13px;line-height:1.4;color:#5c6d64}
+    .wfp-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .wfp-panel{background:#fffdf8;border:1px solid #e4ddd0;border-radius:14px;padding:14px 14px 12px;min-width:0;container-type:inline-size}
+    .article-body .wfp .wfp-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
+    .article-body .wfp h3{font-family:Fraunces,Georgia,serif;font-size:clamp(16px,1.5vw,20px);line-height:1.25;letter-spacing:-.03em;font-weight:600;margin:0;max-width:100%}
+    .wfp-meta{margin-left:auto;font-size:12px;font-weight:700;color:#5c6d64;text-align:right;line-height:1.35}
+    .wfp-sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-bottom:12px}
+    .wfp-slider-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;min-height:2.5em;font-size:12px;font-weight:700;line-height:1.25;margin-bottom:2px}
+    .wfp-slider-top>span:first-child{flex:1;min-width:0}
+    .wfp-slider-top b{color:#a65c47;font-weight:700;white-space:nowrap}
+    .wfp input[type="range"]{width:100%;margin:0;accent-color:#173e36;height:22px}
+    .wfp-chart{width:100%;margin-top:2px}
+    .wfp-chart svg{display:block;width:100%;height:auto}
+    .article-body .wfp .wfp-caption{margin-top:8px;font-size:12.5px;line-height:1.45;color:#5c6d64}
+    .wfp-bar{position:relative;display:flex;height:16px;border-radius:999px;overflow:hidden;background:#efeae0;margin-top:12px}
+    .wfp-bar .seg{display:block;height:100%;min-width:0}
+    .wfp-bar .seg-overmark{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(135deg,rgba(196,71,50,.78) 0 3px,rgba(196,71,50,.28) 3px 6px)}
+    .seg-people{background:#173e36}
+    .seg-morale{background:#f0c14d}
+    .seg-tokens{background:#c9b6e6}
+    .seg-ld{background:#e7a090}
+    .seg-remain,.seg-surplus{background:#d5e6d4}
+    .article-body .wfp .wfp-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+    .article-body .wfp .wfp-legend li{display:flex;align-items:center;gap:6px;font-size:12px;color:#3e564b}
+    .wfp-legend b{font-weight:700;color:#173e36}
+    .swatch{width:10px;height:10px;border-radius:3px;flex:none}
+    .swatch-people{background:#173e36}
+    .swatch-morale{background:#f0c14d}
+    .swatch-tokens{background:#c9b6e6}
+    .swatch-ld{background:#e7a090}
+    .swatch-remain,.swatch-surplus{background:#d5e6d4}
+    .swatch-over{background:#c44732}
+    .article-body .wfp .wfp-cites{margin-top:16px;padding-top:4px;border-top:1px solid #e4ddd0}
+    .article-body .wfp .wfp-cites li{padding:9px 0;border-top:1px solid #e4ddd0;font-size:14.5px;line-height:1.45;color:#354f43}
+    .article-body .wfp .wfp-cites li:first-child{border-top:0}
+    .article-body .wfp .wfp-cites a{color:#173e36}
+    @media(max-width:860px){
+      .wfp-panels{grid-template-columns:1fr}
+    }
+    @media(max-width:720px){
+      .wfp-kpis{grid-template-columns:1fr}
+      .wfp{padding:14px 12px 6px}
+    }
+    @container (max-width: 440px) {
+      .wfp-sliders{grid-template-columns:1fr}
+      .wfp-slider-top{min-height:0;align-items:baseline}
+    }
+    @media(max-width:420px){
+      .wfp-presets button{white-space:normal}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Nimisha Sureka, back to homepage"><span class="brand-mark">ns<span class="brand-dot">.</span></span><span class="brand-name">Nimisha Sureka</span></a>
+      <nav class="nav" aria-label="Main navigation"><a href="../index.html#work">Projects</a><a href="../index.html#story">Story</a><a href="../index.html#learn">Learning path</a><a href="../blog.html" aria-current="page">Blog</a><a href="../index.html#outside">Beyond work</a></nav>
+      <a class="header-contact" href="https://www.linkedin.com/in/nimishasureka/" target="_blank" rel="noopener noreferrer">Let's connect <span aria-hidden="true">↗</span></a>
+      <button class="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="../index.html#work">Projects</a><a href="../index.html#story">Story</a><a href="../index.html#learn">Learning path</a><a href="../blog.html" aria-current="page">Blog</a><a href="../index.html#outside">Beyond work</a></nav>
+  </header>
+  <main id="main">
+    <header class="article-hero"><div class="container"><p class="section-kicker">WORKFORCE PLANNING / NIMISHA SUREKA</p><h1>Workforce planning in the post-AI era: an interactive pre-AI vs. post-AI org and P&amp;L simulator</h1><p class="article-deck">The old planning playbook was a budget, a hiring plan, and a span of control. I built a simulator so leaders can see what changes when AI takes on expert work, and what that does to the org chart and the P&amp;L.</p><div class="article-meta"><span>December 12, 2026</span><span>6 min read</span></div><figure class="article-feature"><img src="../images/blog-workforce-simulator.svg" alt="A traditional pyramid of people beside a smaller flat team, with a simple budget bar underneath" /></figure></div></header>
+    <article class="article-body">
+      <div class="container">
+        <h2>Situation</h2>
+        <p>AI is reshaping how work gets done across every industry. That creates new challenges for organizations, and right at the top of the C-suite agenda is <strong>workforce planning</strong>: who we hire, how we group them, and where the money goes.</p>
+        <p>Most leaders already understand the <strong>pre-AI playbook</strong>. You receive a budget. You spend it hiring individual contributors, the people who do the hands-on work, and layers of managers and leaders. You set a span of control, which is simply how many people report to one manager. You hold some money back for programs that build skill and support morale. On a $10 million budget, a familiar shape is 40 individual contributors, five managers, and a senior leader: 46 people, in three layers.</p>
+        <p>In the <strong>post-agentic-AI era</strong>, the rules change. AI tools can now perform expert-level tasks, with a person still guiding the work. Hiring volume can drop. Organizations can get flatter. Teams need much stronger AI tools, and a real budget to use them. People often call that a token budget: the money that lets someone actually run the models, week after week, rather than just holding a license. And the old pure-management layer shifts toward a <strong>player-coach</strong> model. A player-coach lead still supports the team, but spends a large share of their time building alongside them, instead of only managing other people’s work.</p>
+        <p>The question for leaders becomes a design question: <em>how do we redesign span of control and budget allocation in the post-AI era?</em></p>
+        <p>Recent published research shows a stark divide. Work from <strong>MIT Blueprint Labs</strong>, <strong>McKinsey</strong>, and <strong>Amazon’s Bedrock case</strong> points to the same pattern. AI-native frontier organizations are creating disproportionate impact. Most organizations, even with the same AI tools available, are not capturing the same gains.</p>
+
+        <h2>Task</h2>
+        <p>Many of these findings sit behind paywalls, or inside long consulting and academic reports. An HR leader or a business leader should not need a research subscription to see what the findings mean for a team.</p>
+        <p>Just as important, there has not been a simple, hands-on prototype where a leader plugs in their own org numbers and immediately sees both the org chart and the P&amp;L in dollars. The levers that matter are practical ones: headcount, span of control, the share of a lead’s time spent doing the work, the AI token budget, peer learning, and how much more a person can produce with AI.</p>
+
+        <h2>Action</h2>
+        <p>To bridge that gap, I built an interactive <strong>Pre-AI vs. Post-AI Workforce &amp; P&amp;L Simulator</strong>, grounded in those three published benchmarks. It sits right below. Start with a preset, or move the sliders until the picture looks like your organization. The left side is the traditional pyramid. The right side is a flatter team of player-coach leads and builders, with token spend and peer learning called out on the P&amp;L.</p>
+        <p>A few notes so the numbers are easy to trust. Average pay for an individual contributor is used on both sides, so a pay change shows up twice. On the pre-AI side, “program and morale” is a percent of people cost that you choose. On the post-AI side, morale stays at 5% of people cost, peer learning is its own budget, and the token line is the AI usage budget per person, per year. The per-person productivity card is not a copy of the multiplier slider. A thin token budget and little shared practice pull the result down. A serious token budget and peer learning push it up.</p>
+      </div>
+
+      <div class="wfp-shell">
+        <section class="wfp" id="wfp" aria-label="Pre-AI versus Post-AI workforce and P&amp;L simulator">
+          <div class="wfp-controls">
+            <div>
+              <p class="wfp-kicker">Starting P&amp;L budget</p>
+              <div class="wfp-seg" role="group" aria-label="Starting P&amp;L budget">
+                <button type="button" data-budget="5" aria-pressed="false">$5M</button>
+                <button type="button" data-budget="10" aria-pressed="true">$10M</button>
+                <button type="button" data-budget="15" aria-pressed="false">$15M</button>
+                <button type="button" data-budget="20" aria-pressed="false">$20M</button>
+              </div>
+            </div>
+            <div>
+              <p class="wfp-kicker">Post-AI presets</p>
+              <div class="wfp-presets" role="group" aria-label="Post-AI presets">
+                <button type="button" data-preset="tools" aria-pressed="false">Tools-Only · 32 ICs</button>
+                <button type="button" data-preset="pods" aria-pressed="true">Redesigned Pods · 20 ICs</button>
+                <button type="button" data-preset="frontier" aria-pressed="false">AI-Native Frontier · 6 ICs</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wfp-kpis">
+            <article class="wfp-kpi">
+              <p class="wfp-kpi-label">P&amp;L impact</p>
+              <p class="wfp-metric" id="kpi-impact"></p>
+              <p class="wfp-sub" id="kpi-impact-sub"></p>
+            </article>
+            <article class="wfp-kpi">
+              <p class="wfp-kpi-label">Hiring and org effort cut</p>
+              <p class="wfp-metric" id="kpi-hire"></p>
+              <p class="wfp-sub" id="kpi-hire-sub"></p>
+            </article>
+            <article class="wfp-kpi">
+              <p class="wfp-kpi-label">Per-person productivity</p>
+              <p class="wfp-metric" id="kpi-prod"></p>
+            </article>
+          </div>
+
+          <div class="wfp-panels">
+            <section class="wfp-panel" aria-labelledby="pre-title">
+              <div class="wfp-panel-head">
+                <h3 id="pre-title">Pre-AI era · traditional pyramid</h3>
+                <p class="wfp-meta" id="pre-meta"></p>
+              </div>
+              <div class="wfp-sliders">
+                <label class="wfp-slider">
+                  <span class="wfp-slider-top"><span>ICs</span><b id="val-pre-ics">40</b></span>
+                  <input id="pre-ics" type="range" min="10" max="80" step="1" value="40" aria-label="ICs" />
+                </label>
+                <label class="wfp-slider">
+                  <span class="wfp-slider-top"><span>Span of control</span><b id="val-pre-span">8 reports</b></span>
+                  <input id="pre-span" type="range" min="4" max="12" step="1" value="8" aria-label="Span of control" />
+                </label>
+                <label class="wfp-slider">
+                  <span class="wfp-slider-top"><span>Avg IC cost</span><b id="val-pre-cic">$180K</b></span>
+                  <input id="pre-cic" type="range" min="120" max="260" step="5" value="180" aria-label="Avg IC cost" />
+                </label>
+                <label class="wfp-slider">
+                  <span class="wfp-slider-top"><span>Program and morale</span><b id="val-pre-prog">5%</b></span>
+                  <input id="pre-prog" type="range" min="0" max="15" step="1" value="5" aria-label="Program and morale" />
+                </label>
+              </div>
+              <div class="wfp-chart" id="pre-chart"></div>
+              <p class="wfp-caption">Each dot is an individual contributor, grouped in a pod under a manager.</p>
+              <div class="wfp-bar" id="pre-bar" role="img" aria-label=""></div>
+              <ul class="wfp-legend" id="pre-legend"></ul>
+            </section>
+
+            <section class="wfp-panel" aria-labelledby="post-title">
+              <div class="wfp-panel-head">
+                <h3 id="post-title">Post-agentic-AI era · flat player-coach + tokens</h3>
+                <p class="wfp-meta" id="post-meta"></p>
+              </div>
+              <div class="wfp-sliders">
+                <label class="wfp-slider">
+                  <span class="wfp-slider-top"><span>Builders (ICs)</span><b id="val-post-n">20</b></span>
+                  <input id="post-n" type="range" min="4" max="40" step="1" value="20" aria-label="Builders (ICs)" />
+                </label>
+                <label class="wfp-slider">
+                  <span class="wfp-slider-top"><span>Span of control</span><b id="val-post-span">10 reports</b></span>
+                  <input id="post-span" type="range" min="4" max="15" step="1" value="10" aria-label="Span of control" />
+                </label>
+                <label class="wfp-slider">
+                  <span class="wfp-slider-top"><span>Player-coach IC %</span><b id="val-post-tech">60%</b></span>
+                  <input id="post-tech" type="range" min="0" max="85" step="5" value="60" aria-label="Player-coach IC %" />
+                </label>
+                <label class="wfp-slider">
+                  <span class="wfp-slider-top"><span>AI tokens / person</span><b id="val-post-tok">$21K/yr</b></span>
+                  <input id="post-tok" type="range" min="2" max="60" step="1" value="21" aria-label="AI tokens / person" />
+                </label>
+                <label class="wfp-slider">
+                  <span class="wfp-slider-top"><span>Peer-learning L&amp;D</span><b id="val-post-ld">$100K/yr</b></span>
+                  <input id="post-ld" type="range" min="0" max="250" step="10" value="100" aria-label="Peer-learning L&amp;D" />
+                </label>
+                <label class="wfp-slider">
+                  <span class="wfp-slider-top"><span>Base AI multiplier</span><b id="val-post-mult">2.1x</b></span>
+                  <input id="post-mult" type="range" min="1" max="6" step="0.1" value="2.1" aria-label="Base AI multiplier" />
+                </label>
+              </div>
+              <div class="wfp-chart" id="post-chart"></div>
+              <p class="wfp-caption">Gold shading is the share of time a lead spends building. Coral dots are the top 25% of AI users. Dashed pods are token-powered.</p>
+              <div class="wfp-bar" id="post-bar" role="img" aria-label=""></div>
+              <ul class="wfp-legend" id="post-legend"></ul>
+            </section>
+          </div>
+
+          <ol class="wfp-cites">
+            <li><strong>1. Tools-Only (32 ICs, 1.26x):</strong> <a href="https://blueprintlabs.mit.edu/research/the-effects-of-generative-ai-on-high-skilled-work-evidence-from-three-field-experiments-with-software-developers/" target="_blank" rel="noopener noreferrer">MIT Blueprint Labs (Dec 2026)</a> — randomized experiments across ~4,900 developers at Microsoft, Accenture &amp; a Fortune 100 firm found +26% tasks completed.</li>
+            <li><strong>2. Redesigned Pods (20 ICs, 2.1x):</strong> <a href="https://www.mckinsey.com/capabilities/people-and-organization/our-insights/ai-is-changing-work-now-it-has-to-change-the-organization" target="_blank" rel="noopener noreferrer">McKinsey (Oct 2026)</a> — product pods shrank from 8–10 to 4–6 people + agents (~50% smaller); <a href="https://www.mckinsey.com/capabilities/mckinsey-technology/our-insights/measuring-ai-in-software-development-interview-with-jellyfish-ceo-andrew-lau" target="_blank" rel="noopener noreferrer">McKinsey &amp; OpenAI (Dec 2025)</a> found 110%+ gains at 80–100% adoption.</li>
+            <li><strong>3. AI-Native Frontier (6 ICs, 6.0x):</strong> <a href="https://wgaconsulting.com/new/2026/11/07/ai-native-organization-structure/" target="_blank" rel="noopener noreferrer">Amazon Shareholder Letter (via WGA Consulting, Nov 2026)</a> — Bedrock work normally taking ~40 people a year was shipped by 6 skilled engineers. (Token $, peer L&amp;D &amp; player-coach % are editable assumptions.)</li>
+          </ol>
+        </section>
+      </div>
+
+      <div class="container">
+        <h2>Results</h2>
+        <p>Here is what shows up right away if you keep the pre-AI side at the $10 million baseline (40 individual contributors, 46 people, three layers) and click through the three presets.</p>
+
+        <h3>Tools-Only (32 ICs, 1.26x)</h3>
+        <p>This is what it looks like to hand out AI licenses without redesigning the team. Headcount falls from 46 people in three layers to 36 people in two: 32 builders and four leads. The P&amp;L saves <strong>$1.84 million</strong>, from $9.10 million to $7.26 million. That is 10 fewer hires, a 22% cut. Productivity per person stays at <strong>0.90x</strong>, essentially flat. The MIT experiments found about 26% more tasks completed, and that lift is the starting point for this preset. A thin token budget (about $500 a month per person) and leads who still spend most of their time managing dilute it. Modest savings, a modest hiring cut, and most of the value left untouched.</p>
+
+        <h3>Redesigned Pods (20 ICs, 2.1x, $21K a year in tokens)</h3>
+        <p>This is the redesign. Three layers become two, and leads become player-coaches who spend 60% of their time building with the team. Hiring falls by more than half: 46 people to 22, which is <strong>24 fewer hires (-52%)</strong>. The P&amp;L saves <strong>$4.28 million</strong>, from $9.10 million to $4.83 million, even while funding a serious AI budget of <strong>$1,750 a month per person</strong> ($21,000 a year) and $100,000 a year for peer learning, on top of morale programs. Productivity per person rises to <strong>2.26x</strong>, and the smaller team produces more work in total than the 46-person pyramid.</p>
+
+        <h3>AI-Native Frontier (6 ICs, 6.0x, $40K a year in tokens)</h3>
+        <p>This is the disproportionate impact the frontier cases describe. Six builders and one player-coach lead, <strong>seven people</strong> in all, outproduce the 46-person pyramid. Spend falls from $9.10 million to $1.81 million, a <strong>$7.30 million</strong> difference, and hiring drops by 39 people (85%). Productivity per person is <strong>8.17x</strong>. The token dollars ($40,000 a year per person), the peer-learning budget, and the player-coach split are assumptions you can edit. The headcount story, six skilled people shipping work that used to take a team of about 40, comes from Amazon’s Bedrock account.</p>
+
+        <h2>The takeaway</h2>
+        <p>The advantage is not merely buying AI tools. It is redesigning span of control, shifting managers into player-coaches, funding a real token budget, and spreading the habits of the strongest AI users across the organization. The same tools, inside an unchanged pyramid, leave most of the value on the table.</p>
+        <div class="article-end"><a class="arrow-link" href="../blog.html">Back to the blog <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </article>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="../index.html">Nimisha Sureka<span>.</span></a><p>An independent space for work, ideas, and everything in between.</p></div><div class="footer-links"><a href="../blog.html">All writing ↗</a><a href="#top">Back to top ↑</a></div><span class="copyright">© <span id="year">2026</span> Nimisha Sureka</span></div></footer>
+  <script>
+    (function () {
+      var MGR_COST = 230000;
+      var VP_COST = 320000;
+      var PRE_HANDS_ON = 0.2;
+      var MORALE = 0.05;
+      var PRESETS = {
+        tools: { n: 32, span: 10, tech: 30, tok: 6, ld: 30, mult: 1.26 },
+        pods: { n: 20, span: 10, tech: 60, tok: 21, ld: 100, mult: 2.1 },
+        frontier: { n: 6, span: 6, tech: 75, tok: 40, ld: 150, mult: 6.0 }
+      };
+      var state = {
+        budget: 10,
+        ics: 40,
+        preSpan: 8,
+        cIC: 180,
+        preProg: 5,
+        n: 20,
+        span: 10,
+        tech: 60,
+        tok: 21,
+        ld: 100,
+        mult: 2.1
+      };
+
+      function moneyM(n) {
+        return '$' + (n / 1e6).toFixed(2) + 'M';
+      }
+
+      function formatMult(m) {
+        var hundred = Math.round(m * 100);
+        return (hundred % 10 === 0 ? (hundred / 100).toFixed(1) : (hundred / 100).toFixed(2)) + 'x';
+      }
+
+      function compute() {
+        var ics = state.ics;
+        var preSpan = state.preSpan;
+        var cIC = state.cIC;
+        var preProg = state.preProg;
+        var n = state.n;
+        var span = state.span;
+        var tech = state.tech;
+        var tok = state.tok;
+        var ld = state.ld;
+        var mult = state.mult;
+        var budget = state.budget * 1000000;
+
+        var preMgrs = Math.ceil(ics / preSpan);
+        var preLeader = preMgrs > 1;
+        var prePeople = ics * cIC * 1000 + preMgrs * MGR_COST + (preLeader ? VP_COST : 0);
+        var preProgram = (prePeople * preProg) / 100;
+        var preTotal = prePeople + preProgram;
+        var preHeads = ics + preMgrs + (preLeader ? 1 : 0);
+        var preLayers = preLeader ? 3 : 2;
+        var preCapacity = ics + preMgrs * PRE_HANDS_ON;
+        var prePerPerson = preCapacity / preHeads;
+
+        var postMgrs = Math.ceil(n / span);
+        var postPeople = n * cIC * 1000 + postMgrs * MGR_COST;
+        var postTokens = (n + postMgrs) * tok * 1000;
+        var postMorale = postPeople * MORALE;
+        var postLD = ld * 1000 + postMorale;
+        var postTotal = postPeople + postTokens + postLD;
+        var postHeads = n + postMgrs;
+        var postLayers = 2;
+        var tokenFactor = 0.65 + 0.35 * Math.min(1.4, tok / 21);
+        var noLdAvg = mult * tokenFactor;
+        var closure = 1 - Math.exp(-((ld * 1000) / n) / 8000);
+        var avgMult = noLdAvg * (1 + 0.25 * closure);
+        var postCapacity = n * avgMult + postMgrs * (tech / 100) * avgMult;
+        var postPerPerson = postCapacity / postHeads;
+        var prodRatio = prePerPerson > 0 ? postPerPerson / prePerPerson : 0;
+
+        return {
+          budget: budget,
+          preMgrs: preMgrs,
+          preLeader: preLeader,
+          prePeople: prePeople,
+          preProgram: preProgram,
+          preTotal: preTotal,
+          preHeads: preHeads,
+          preLayers: preLayers,
+          preCapacity: preCapacity,
+          prePerPerson: prePerPerson,
+          postMgrs: postMgrs,
+          postPeople: postPeople,
+          postTokens: postTokens,
+          postMorale: postMorale,
+          postLD: postLD,
+          postTotal: postTotal,
+          postHeads: postHeads,
+          postLayers: postLayers,
+          postCapacity: postCapacity,
+          postPerPerson: postPerPerson,
+          prodRatio: prodRatio,
+          ics: ics,
+          n: n,
+          tech: tech,
+          span: span,
+          preSpan: preSpan
+        };
+      }
+
+      function text(id, value) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      function chartWidth(id) {
+        var el = document.getElementById(id);
+        var w = el ? el.clientWidth : 0;
+        return w > 40 ? Math.round(w) : 520;
+      }
+
+      function podPlan(count, colW) {
+        var dot = 11;
+        var gap = 4;
+        var pad = 8;
+        var maxFit = Math.max(1, Math.floor((colW - pad * 2 + gap) / (dot + gap)));
+        var cap = Math.min(6, maxFit);
+        var perRow;
+        if (count <= cap && count <= 4) perRow = Math.max(1, count);
+        else if (count % 4 === 0 && 4 <= cap) perRow = 4;
+        else if (count % 3 === 0 && 3 <= cap && count > 3) perRow = 3;
+        else if (count % 5 === 0 && 5 <= cap) perRow = 5;
+        else perRow = Math.max(1, Math.min(cap, count));
+        var rows = Math.ceil(count / perRow);
+        var gridW = perRow * dot + Math.max(0, perRow - 1) * gap;
+        var gridH = rows * dot + Math.max(0, rows - 1) * gap;
+        var podW = Math.min(colW - 2, Math.max(gridW + pad * 2, dot + pad * 2));
+        var podH = gridH + pad * 2;
+        return { dot: dot, gap: gap, pad: pad, perRow: perRow, rows: rows, gridW: gridW, gridH: gridH, podW: podW, podH: podH };
+      }
+
+      function columnLayout(count, width) {
+        var margin = 8;
+        var gap = 10;
+        var minCol = 78;
+        var maxCol = 150;
+        var inner = Math.max(60, width - margin * 2);
+        var maxCols = Math.max(1, Math.floor((inner + gap) / (minCol + gap)));
+        var cols = Math.min(count, maxCols);
+        var colW = (inner - gap * (cols - 1)) / cols;
+        if (colW > maxCol) colW = maxCol;
+        var groupW = cols * colW + (cols - 1) * gap;
+        var originX = (width - groupW) / 2;
+        return { cols: cols, colW: colW, gap: gap, originX: originX };
+      }
+
+      function accentFlags(n) {
+        var q = Math.round(n * 0.25);
+        var flags = [];
+        var i;
+        for (i = 0; i < n; i++) flags.push(false);
+        if (q <= 0 || n <= 0) return flags;
+        var chosen = {};
+        for (i = 0; i < q; i++) {
+          var idx = Math.round(((i + 0.5) * n) / q - 0.5);
+          if (idx < 0) idx = 0;
+          if (idx > n - 1) idx = n - 1;
+          var guard = 0;
+          while (chosen[idx] && guard < n) {
+            idx = (idx + 1) % n;
+            guard++;
+          }
+          chosen[idx] = true;
+          flags[idx] = true;
+        }
+        return flags;
+      }
+
+      function svgText(x, y, label, size, fill) {
+        return '<text x="' + x + '" y="' + y + '" text-anchor="middle" dominant-baseline="central" font-family="DM Sans, Arial, sans-serif" font-size="' + size + '" font-weight="700" fill="' + fill + '" stroke="#fffdf8" stroke-width="3" paint-order="stroke">' + label + '</text>';
+      }
+
+      function line(x1, y1, x2, y2) {
+        return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#b7c4bb" stroke-width="1.5" />';
+      }
+
+      function renderOrg(kind, model, width) {
+        var counts = [];
+        var labels = [];
+        var totalPeople;
+        var boxH;
+        var leadMode = kind === 'post';
+        var i;
+        var remaining;
+        if (leadMode) {
+          totalPeople = model.n;
+          remaining = model.n;
+          boxH = 44;
+          for (i = 0; i < model.postMgrs; i++) {
+            var take = Math.min(model.span, remaining);
+            counts.push(take);
+            remaining -= take;
+            labels.push(width < 360 ? 'L' + (i + 1) : 'Lead ' + (i + 1));
+          }
+        } else {
+          totalPeople = model.ics;
+          remaining = model.ics;
+          boxH = 34;
+          for (i = 0; i < model.preMgrs; i++) {
+            var nTake = Math.min(model.preSpan, remaining);
+            counts.push(nTake);
+            remaining -= nTake;
+            labels.push('M' + (i + 1));
+          }
+        }
+
+        var layout = columnLayout(counts.length, width);
+        var plans = counts.map(function (c) { return podPlan(c, layout.colW); });
+        var y = 8;
+        var leader = null;
+        var parts = [];
+        if (!leadMode && model.preLeader) {
+          var lw = Math.min(210, width - 24);
+          var lx = (width - lw) / 2;
+          leader = { x: lx, y: y, w: lw, h: 36, cx: width / 2, bottom: y + 36 };
+          parts.push('<rect x="' + lx + '" y="' + y + '" width="' + lw + '" height="36" rx="8" fill="#173e36" />');
+          parts.push('<text x="' + (width / 2) + '" y="' + (y + 18) + '" text-anchor="middle" dominant-baseline="central" font-family="DM Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#fffdf8">VP / Senior Director</text>');
+          y += 36 + 22;
+        }
+
+        var rowCount = Math.ceil(counts.length / layout.cols);
+        var cursor = 0;
+        var boxes = [];
+        var rowTops = [];
+        for (var r = 0; r < rowCount; r++) {
+          var rowStart = cursor;
+          var rowEnd = Math.min(counts.length, cursor + layout.cols);
+          var maxPod = 0;
+          for (i = rowStart; i < rowEnd; i++) maxPod = Math.max(maxPod, plans[i].podH);
+          rowTops.push(y);
+          var stem = 14;
+          for (i = rowStart; i < rowEnd; i++) {
+            var col = i - rowStart;
+            var x = layout.originX + col * (layout.colW + layout.gap);
+            var plan = plans[i];
+            var boxW = Math.min(layout.colW - 4, leadMode ? 132 : 108);
+            if (boxW < 64) boxW = Math.max(46, layout.colW - 4);
+            var boxX = x + (layout.colW - boxW) / 2;
+            var podX = x + (layout.colW - plan.podW) / 2;
+            var podY = y + boxH + stem;
+            boxes.push({
+              i: i,
+              cx: x + layout.colW / 2,
+              top: y,
+              bottom: y + boxH,
+              boxX: boxX,
+              boxW: boxW,
+              podX: podX,
+              podY: podY,
+              plan: plan,
+              label: labels[i],
+              count: counts[i]
+            });
+          }
+          y += boxH + stem + maxPod + 16;
+          cursor = rowEnd;
+        }
+        var height = Math.max(120, y + 4);
+
+        if (leader) {
+          var firstRow = boxes.filter(function (b) { return b.top === rowTops[0]; });
+          var busY = leader.bottom + 11;
+          parts.push(line(leader.cx, leader.bottom, leader.cx, busY));
+          if (firstRow.length > 1) {
+            parts.push(line(firstRow[0].cx, busY, firstRow[firstRow.length - 1].cx, busY));
+          }
+          firstRow.forEach(function (b) {
+            parts.push(line(b.cx, busY, b.cx, b.top));
+          });
+        }
+
+        var flags = leadMode ? accentFlags(model.n) : [];
+        var personIndex = 0;
+        boxes.forEach(function (b) {
+          parts.push(line(b.cx, b.bottom, b.cx, b.podY));
+          if (leadMode) {
+            var goldH = (boxH * model.tech) / 100;
+            var clipId = 'leadClip' + b.i;
+            parts.push('<clipPath id="' + clipId + '"><rect x="' + b.boxX + '" y="' + b.top + '" width="' + b.boxW + '" height="' + boxH + '" rx="8" /></clipPath>');
+            parts.push('<g clip-path="url(#' + clipId + ')">');
+            parts.push('<rect x="' + b.boxX + '" y="' + b.top + '" width="' + b.boxW + '" height="' + boxH + '" fill="#d7ead6" />');
+            parts.push('<rect data-build-share="' + model.tech + '" x="' + b.boxX + '" y="' + (b.top + boxH - goldH) + '" width="' + b.boxW + '" height="' + goldH + '" fill="#f0c14d" />');
+            parts.push('</g>');
+            parts.push('<rect x="' + b.boxX + '" y="' + b.top + '" width="' + b.boxW + '" height="' + boxH + '" rx="8" fill="none" stroke="#173e36" stroke-width="1.6" />');
+          } else {
+            parts.push('<rect x="' + b.boxX + '" y="' + b.top + '" width="' + b.boxW + '" height="' + boxH + '" rx="8" fill="#fffdf8" stroke="#173e36" stroke-width="1.6" />');
+          }
+          var fontSize = b.boxW < 78 ? 10 : 11;
+          parts.push(svgText(b.boxX + b.boxW / 2, b.top + boxH / 2, b.label, fontSize, '#173e36'));
+
+          var dash = leadMode ? ' stroke-dasharray="5 4" stroke="#7d9488"' : ' stroke="#e1dbd0"';
+          var podFill = leadMode ? '#f7faf6' : '#f6f3ec';
+          parts.push('<rect x="' + b.podX + '" y="' + b.podY + '" width="' + b.plan.podW + '" height="' + b.plan.podH + '" rx="10" fill="' + podFill + '" stroke-width="1.4"' + dash + ' />');
+          var gridX = b.podX + (b.plan.podW - b.plan.gridW) / 2;
+          var gridY = b.podY + b.plan.pad;
+          for (var p = 0; p < b.count; p++) {
+            var col = p % b.plan.perRow;
+            var row = Math.floor(p / b.plan.perRow);
+            var cx = gridX + col * (b.plan.dot + b.plan.gap) + b.plan.dot / 2;
+            var cy = gridY + row * (b.plan.dot + b.plan.gap) + b.plan.dot / 2;
+            var accent = leadMode && flags[personIndex];
+            var fill = accent ? '#f78368' : '#173e36';
+            parts.push('<circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="' + (b.plan.dot / 2 - 0.4).toFixed(2) + '" fill="' + fill + '" data-person="1"' + (accent ? ' data-accent="1"' : '') + ' />');
+            personIndex++;
+          }
+        });
+
+        var accentCount = flags.filter(Boolean).length;
+        var labelText;
+        if (leadMode) {
+          labelText = 'Post-AI org chart with ' + model.postMgrs + ' player-coach lead' + (model.postMgrs === 1 ? '' : 's') + ' and ' + model.n + ' builders. Gold shading shows time spent building. Coral dots mark the top 25 percent of AI users.';
+        } else if (model.preLeader) {
+          labelText = 'Pre-AI org chart with a VP or senior director, ' + model.preMgrs + ' managers, and ' + model.ics + ' individual contributors grouped in pods.';
+        } else {
+          labelText = 'Pre-AI org chart with ' + model.preMgrs + ' manager and ' + model.ics + ' individual contributors.';
+        }
+        var data = leadMode
+          ? ' data-leads="' + model.postMgrs + '" data-builders="' + model.n + '" data-accent="' + accentCount + '" data-tech="' + model.tech + '"'
+          : ' data-managers="' + model.preMgrs + '" data-ics="' + model.ics + '" data-leader="' + (model.preLeader ? '1' : '0') + '"';
+        return '<svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + labelText + '"' + data + '>' + parts.join('') + '</svg>';
+      }
+
+      function renderBar(barId, legendId, parts, budget) {
+        var bar = document.getElementById(barId);
+        var legend = document.getElementById(legendId);
+        var total = parts.reduce(function (sum, part) { return sum + part.amount; }, 0);
+        var over = total - budget;
+        var remain = budget - total;
+        var tail = over > 0.5
+          ? { key: 'over', label: 'Over P&L', amount: over }
+          : { key: parts.tailKey, label: parts.tailLabel, amount: Math.max(0, remain) };
+        var scale = Math.max(budget, total, 1);
+        bar.replaceChildren();
+        parts.forEach(function (part) {
+          if (part.amount <= 0) return;
+          var seg = document.createElement('span');
+          seg.className = 'seg seg-' + part.key;
+          seg.style.width = (part.amount / scale * 100).toFixed(4) + '%';
+          bar.appendChild(seg);
+        });
+        if (tail.key !== 'over' && tail.amount > 0.5) {
+          var rest = document.createElement('span');
+          rest.className = 'seg seg-' + tail.key;
+          rest.style.width = (tail.amount / scale * 100).toFixed(4) + '%';
+          bar.appendChild(rest);
+        }
+        if (tail.key === 'over') {
+          var mark = document.createElement('span');
+          mark.className = 'seg-overmark';
+          mark.style.width = (tail.amount / scale * 100).toFixed(4) + '%';
+          bar.appendChild(mark);
+        }
+        legend.replaceChildren();
+        parts.concat([tail]).forEach(function (part) {
+          var li = document.createElement('li');
+          var sw = document.createElement('i');
+          sw.className = 'swatch swatch-' + part.key;
+          sw.setAttribute('aria-hidden', 'true');
+          var name = document.createElement('span');
+          name.textContent = part.label;
+          var amt = document.createElement('b');
+          amt.textContent = moneyM(part.amount);
+          li.append(sw, name, amt);
+          legend.appendChild(li);
+        });
+        var described = parts.concat([tail]).map(function (part) {
+          return part.label + ' ' + moneyM(part.amount);
+        }).join(', ');
+        bar.setAttribute('aria-label', described);
+      }
+
+      function activePreset() {
+        var ids = Object.keys(PRESETS);
+        for (var i = 0; i < ids.length; i++) {
+          var p = PRESETS[ids[i]];
+          if (p.n === state.n && p.span === state.span && p.tech === state.tech && p.tok === state.tok && p.ld === state.ld && Math.abs(p.mult - state.mult) < 0.001) {
+            return ids[i];
+          }
+        }
+        return '';
+      }
+
+      function render() {
+        var m = compute();
+        var delta = m.preTotal - m.postTotal;
+        var impact = document.getElementById('kpi-impact');
+        if (delta >= 0) {
+          impact.textContent = moneyM(delta) + ' saved';
+          impact.classList.remove('is-danger');
+        } else {
+          impact.textContent = '+' + moneyM(-delta) + ' more spent';
+          impact.classList.add('is-danger');
+        }
+        text('kpi-impact-sub', 'Pre-AI ' + moneyM(m.preTotal) + ' → Post-AI ' + moneyM(m.postTotal));
+
+        var diff = m.preHeads - m.postHeads;
+        var pct = m.preHeads === 0 ? 0 : Math.round((Math.abs(diff) / m.preHeads) * 100);
+        text('kpi-hire', diff >= 0 ? (diff + ' fewer hires (-' + pct + '%)') : (Math.abs(diff) + ' more hires (+' + pct + '%)'));
+        text('kpi-hire-sub', m.preHeads + ' people (' + m.preLayers + ' layers) → ' + m.postHeads + ' people (' + m.postLayers + ' layers)');
+        text('kpi-prod', m.postPerPerson.toFixed(2) + 'x / person');
+
+        text('pre-meta', m.preHeads + ' people · ' + m.preLayers + ' layers · ' + moneyM(m.preTotal));
+        text('post-meta', m.postHeads + ' people · ' + m.postLayers + ' layers · ' + moneyM(m.postTotal));
+
+        var sliderText = {
+          'pre-ics': String(state.ics),
+          'pre-span': state.preSpan + ' reports',
+          'pre-cic': '$' + state.cIC + 'K',
+          'pre-prog': state.preProg + '%',
+          'post-n': String(state.n),
+          'post-span': state.span + ' reports',
+          'post-tech': state.tech + '%',
+          'post-tok': '$' + state.tok + 'K/yr',
+          'post-ld': '$' + state.ld + 'K/yr',
+          'post-mult': formatMult(state.mult)
+        };
+        Object.keys(sliderText).forEach(function (id) {
+          text('val-' + id, sliderText[id]);
+          var input = document.getElementById(id);
+          if (input) input.setAttribute('aria-valuetext', sliderText[id]);
+        });
+
+        document.getElementById('pre-chart').innerHTML = renderOrg('pre', m, chartWidth('pre-chart'));
+        document.getElementById('post-chart').innerHTML = renderOrg('post', m, chartWidth('post-chart'));
+
+        var preParts = [
+          { key: 'people', label: 'People', amount: m.prePeople },
+          { key: 'morale', label: 'Morale/programs', amount: m.preProgram }
+        ];
+        preParts.tailKey = 'remain';
+        preParts.tailLabel = 'Remaining';
+        renderBar('pre-bar', 'pre-legend', preParts, m.budget);
+
+        var postParts = [
+          { key: 'people', label: 'People', amount: m.postPeople },
+          { key: 'tokens', label: 'AI tokens', amount: m.postTokens },
+          { key: 'ld', label: 'Peer L&D and morale', amount: m.postLD }
+        ];
+        postParts.tailKey = 'surplus';
+        postParts.tailLabel = 'P&L surplus';
+        renderBar('post-bar', 'post-legend', postParts, m.budget);
+
+        var current = activePreset();
+        document.querySelectorAll('[data-preset]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-preset') === current ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-budget]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', Number(btn.getAttribute('data-budget')) === state.budget ? 'true' : 'false');
+        });
+      }
+
+      function bindRange(id, key, parse) {
+        var el = document.getElementById(id);
+        el.addEventListener('input', function () {
+          state[key] = parse(el.value);
+          render();
+        });
+      }
+
+      bindRange('pre-ics', 'ics', function (v) { return Number(v); });
+      bindRange('pre-span', 'preSpan', function (v) { return Number(v); });
+      bindRange('pre-cic', 'cIC', function (v) { return Number(v); });
+      bindRange('pre-prog', 'preProg', function (v) { return Number(v); });
+      bindRange('post-n', 'n', function (v) { return Number(v); });
+      bindRange('post-span', 'span', function (v) { return Number(v); });
+      bindRange('post-tech', 'tech', function (v) { return Number(v); });
+      bindRange('post-tok', 'tok', function (v) { return Number(v); });
+      bindRange('post-ld', 'ld', function (v) { return Number(v); });
+      bindRange('post-mult', 'mult', function (v) { return Math.round(Number(v) * 100) / 100; });
+
+      document.querySelectorAll('[data-budget]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.budget = Number(btn.getAttribute('data-budget'));
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var preset = PRESETS[btn.getAttribute('data-preset')];
+          state.n = preset.n;
+          state.span = preset.span;
+          state.tech = preset.tech;
+          state.tok = preset.tok;
+          state.ld = preset.ld;
+          state.mult = preset.mult;
+          document.getElementById('post-n').value = String(preset.n);
+          document.getElementById('post-span').value = String(preset.span);
+          document.getElementById('post-tech').value = String(preset.tech);
+          document.getElementById('post-tok').value = String(preset.tok);
+          document.getElementById('post-ld').value = String(preset.ld);
+          document.getElementById('post-mult').value = String(preset.mult);
+          render();
+        });
+      });
+
+      var resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(render, 120);
+      });
+
+      render();
+    })();
+  </script>
+  <script src="../script.js"></script>
+</body>
+</html>
