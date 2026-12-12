@@ -6,7 +6,7 @@ A static, responsive personal website. The site content lives in `dist/index.htm
 
 - Six project cards feature Nimisha's work: the leadership learning website first, followed by Notion onboarding guides, the Formula 1 AI steward notebook, two Kaggle leaderboards, and Skinmate last. The new project's card links to Nimisha's on-site article; the organization's website URL has not been supplied.
 - The 5th-of-700 and top-2% results are Nimisha's descriptions. The Kaggle leaderboard links are included so the results can be inspected.
-- The learning path follows Nimisha's account of CS50, Python lessons and bootcamps, Kaggle practice, and Vercel v0.
+- The learning path is four steps in HR and learning practice: start where traditional programs fall flat, try AI tools and no-code workflows, turn people questions into tools, guides, and simulations, then see what sticks with managers.
 - Mindfulness, fitness, board games, and acrylic painting were supplied by Nimisha.
 - Four posts from Nimisha's earlier [Learnings](https://nimishasureka.github.io/learnings/) blog have been migrated as full on-site articles. Their original Markdown is kept in `content/learnings/`; run `./migrate-learnings.ps1` to regenerate the HTML pages.
 - “Making leadership learning stick” is an original article hosted at `dist/blog/making-leadership-learning-stick.html`; its card is featured first on the homepage and blog page.
