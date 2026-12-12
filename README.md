@@ -4,7 +4,7 @@ A static, responsive personal website. The site content lives in `dist/index.htm
 
 ## Content status
 
-- Six project cards feature Nimisha's work: the leadership learning website first, followed by Notion onboarding guides, the Formula 1 AI steward notebook, two Kaggle leaderboards, and Skinmate last. The new project's card links to Nimisha's on-site article; the organization's website URL has not been supplied.
+- Six selected projects are a compact list of links: the leadership learning article first, followed by Notion onboarding guides (and the company handbook), the Formula 1 AI steward notebook, two Kaggle leaderboards, and Skinmate last. The leadership project links to Nimisha's on-site article; the organization's website URL has not been supplied.
 - The 5th-of-700 and top-2% results are Nimisha's descriptions. The Kaggle leaderboard links are included so the results can be inspected.
 - The learning path follows Nimisha's account of CS50, Python lessons and bootcamps, Kaggle practice, and Vercel v0.
 - Mindfulness, fitness, board games, and acrylic painting were supplied by Nimisha.
@@ -14,14 +14,14 @@ A static, responsive personal website. The site content lives in `dist/index.htm
 
 ## Adding a project
 
-Copy one of the `<article class="project-card">` blocks in `dist/index.html`. Include:
+Add a row to the selected-projects list in `dist/index.html`. Include:
 
-1. Project title and year
-2. Your role and what you did
-3. An outcome you can verify or describe publicly
-4. A public case study, GitHub, article, or other project link
+1. The next project number
+2. A clickable title linking to a public case study, GitHub, article, or other project URL
+3. A short category tag
+4. A second inline link when the project has another public URL
 
-For employer projects, use only details you are comfortable making public. The Site can be updated with new cards whenever projects are ready.
+For employer projects, use only details you are comfortable making public. The list can grow whenever a new project is ready.
 
 ## Publishing a blog post on this site
 
