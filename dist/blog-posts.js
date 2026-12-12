@@ -1,8 +1,8 @@
 // Newest first. Add each future on-site article here after creating its page.
 window.NIMISHA_BLOG_POSTS = [
   {
-    title: 'Workforce planning in the post-AI era: an interactive pre-AI vs. post-AI org and P&L simulator',
-    summary: 'AI is changing who we hire and how teams are shaped. I built a simulator so leaders can compare a traditional org with a flatter, AI-supported one and see the P&L.',
+    title: 'The Post-AI Workforce Playbook',
+    summary: 'An interactive pre-AI vs. post-AI org and P&L simulator. Compare a traditional pyramid with a flatter, AI-supported team and see what that does to hiring and the budget.',
     category: 'Workforce Planning',
     dateDisplay: 'December 12, 2026',
     cover: 'images/blog-workforce-simulator.svg',

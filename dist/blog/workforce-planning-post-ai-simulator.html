@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f6f2e9" />
-  <meta name="description" content="A hands-on simulator for comparing a traditional org with a flatter, AI-supported team, and seeing what that does to hiring and the P&amp;L." />
-  <title>Workforce planning in the post-AI era: an interactive pre-AI vs. post-AI org and P&amp;L simulator — Nimisha Sureka</title>
+  <meta name="description" content="The Post-AI Workforce Playbook: an interactive pre-AI vs. post-AI org and P&amp;L simulator for leaders comparing a traditional pyramid with a flatter, AI-supported team." />
+  <title>The Post-AI Workforce Playbook — Nimisha Sureka</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -83,6 +83,19 @@
     @media(max-width:420px){
       .wfp-presets button{white-space:normal}
     }
+    .leader-takeaways{margin:0 0 8px;padding:26px 28px 8px;background:#f6f2e9;border:1px solid #e4ddd0;border-radius:16px;box-shadow:0 12px 32px rgba(23,62,54,.06)}
+    .leader-takeaways-kicker{margin:0 0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#a65c47}
+    .article-body .leader-takeaways h2{font-size:clamp(30px,3.4vw,40px);line-height:1.12;letter-spacing:-.045em;margin:0 0 6px}
+    .article-body .leader-takeaways ol{list-style:none;margin:0;padding:0}
+    .article-body .leader-takeaways li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 14px;align-items:start;margin:0;padding:16px 0;border-top:1px solid #e4ddd0}
+    .leader-takeaways li>span{font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.15;letter-spacing:-.04em;color:#a65c47}
+    .article-body .leader-takeaways h3{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.25;letter-spacing:-.03em;font-weight:600;margin:0 0 6px;color:#173e36}
+    .article-body .leader-takeaways p{margin:0;font-size:16px;line-height:1.6;color:#354f43}
+    @media(max-width:640px){
+      .leader-takeaways{padding:20px 16px 4px}
+      .article-body .leader-takeaways li{grid-template-columns:36px minmax(0,1fr);gap:2px 10px}
+      .article-body .leader-takeaways h3{font-size:20px}
+    }
   </style>
 </head>
 <body>
@@ -97,9 +110,37 @@
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="../index.html#work">Projects</a><a href="../index.html#story">Story</a><a href="../index.html#learn">Learning path</a><a href="../blog.html" aria-current="page">Blog</a><a href="../index.html#outside">Beyond work</a></nav>
   </header>
   <main id="main">
-    <header class="article-hero"><div class="container"><p class="section-kicker">WORKFORCE PLANNING / NIMISHA SUREKA</p><h1>Workforce planning in the post-AI era: an interactive pre-AI vs. post-AI org and P&amp;L simulator</h1><p class="article-deck">The old planning playbook was a budget, a hiring plan, and a span of control. I built a simulator so leaders can see what changes when AI takes on expert work, and what that does to the org chart and the P&amp;L.</p><div class="article-meta"><span>December 12, 2026</span><span>6 min read</span></div><figure class="article-feature"><img src="../images/blog-workforce-simulator.svg" alt="A traditional pyramid of people beside a smaller flat team, with a simple budget bar underneath" /></figure></div></header>
+    <header class="article-hero"><div class="container"><p class="section-kicker">WORKFORCE PLANNING / NIMISHA SUREKA</p><h1>The Post-AI Workforce Playbook</h1><p class="article-deck">An interactive pre-AI vs. post-AI org and P&amp;L simulator. The old planning playbook was a budget, a hiring plan, and a span of control — see what changes when AI takes on expert work, and what that does to the org chart and the P&amp;L.</p><div class="article-meta"><span>December 12, 2026</span><span>6 min read</span></div><figure class="article-feature"><img src="../images/blog-workforce-simulator.svg" alt="A traditional pyramid of people beside a smaller flat team, with a simple budget bar underneath" /></figure></div></header>
     <article class="article-body">
       <div class="container">
+        <section class="leader-takeaways" aria-labelledby="leader-takeaways-title">
+          <p class="leader-takeaways-kicker">For the C-suite and SVPs</p>
+          <h2 id="leader-takeaways-title">Takeaways for Leaders &amp; SVPs</h2>
+          <ol>
+            <li>
+              <span>01</span>
+              <div>
+                <h3>Span of control is changing in the post-AI era.</h3>
+                <p>Traditional deep pyramids are flattening. Leaders cannot carry over pre-AI manager-to-IC ratios — org design and span of control have to be redesigned intentionally around AI-assisted work.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <h3>Build a player-coach organization — and hire for it.</h3>
+                <p>Move away from pure people-management layers toward a player-coach setup, actively hiring and developing leads who can both coach their teams and stay hands-on doing the work.</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <h3>Create an AI credit reserve for high-ROI builders.</h3>
+                <p>Hold dedicated reserve funds for the people delivering outsized ROI. When they need extra AI tool credits, give them a frictionless <strong>one-click request</strong> to unlock those credits immediately instead of slowing them down with budget friction.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
         <h2>Situation</h2>
         <p>AI is reshaping how work gets done across every industry. That creates new challenges for organizations, and right at the top of the C-suite agenda is <strong>workforce planning</strong>: who we hire, how we group them, and where the money goes.</p>
         <p>Most leaders already understand the <strong>pre-AI playbook</strong>. You receive a budget. You spend it hiring individual contributors, the people who do the hands-on work, and layers of managers and leaders. You set a span of control, which is simply how many people report to one manager. You hold some money back for programs that build skill and support morale. On a $10 million budget, a familiar shape is 40 individual contributors, five managers, and a senior leader: 46 people, in three layers.</p>
