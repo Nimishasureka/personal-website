@@ -1,7 +1,7 @@
 // Newest first. Add each future on-site article here after creating its page.
 window.NIMISHA_BLOG_POSTS = [
   {
-    title: 'The Post-AI Workforce Playbook',
+    title: 'The Post-AI Workforce Planning Playbook',
     summary: 'An interactive pre-AI vs. post-AI org and P&L simulator. Compare a traditional pyramid with a flatter, AI-supported team and see what that does to hiring and the budget.',
     category: 'Workforce Planning',
     dateDisplay: 'December 12, 2026',
