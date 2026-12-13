@@ -289,3 +289,49 @@
   .blog-page-accent{font-size:140px}
   .footer-inner{gap:20px}
 }
+
+/* Homepage blog: featured lead + compact side stack.
+   Section padding, headings, and scroll margin stay with the compact rhythm
+   above. The full blog page keeps .blog-grid / .blog-card / .blog-archive. */
+.blog-section.section{padding:28px 0 16px}
+.blog-section .section-intro{max-width:420px;margin-bottom:0;font-size:16px;line-height:1.55}
+.blog-split{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);column-gap:clamp(22px,2.4vw,36px);align-items:stretch}
+.blog-lead{min-width:0}
+.blog-lead-card{display:flex;flex-direction:column;min-width:0;height:100%;background:#fffdf8;border:1px solid #e9e3d7;border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.blog-lead-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(23,62,54,.08)}
+.blog-lead-card:hover h3{color:#cf5d44}
+.blog-lead-cover{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:center;background:#d9e7d7}
+.blog-lead-body{display:flex;flex-direction:column;gap:7px;padding:13px 16px 15px}
+.blog-lead-meta{display:flex;justify-content:space-between;gap:10px;margin:0;color:#a55f50;font-size:10px;font-weight:700;letter-spacing:.12em;line-height:1.3;text-transform:uppercase}
+.blog-lead-meta span:last-child{color:#79887e;text-align:right}
+.blog-lead-card h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(23px,1.7vw,28px);line-height:1.12;letter-spacing:-.04em}
+.blog-lead-excerpt{margin:0;color:var(--muted);font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.blog-lead-action{align-self:flex-start;margin-top:2px;font-size:13px;font-weight:700;line-height:1.2;border-bottom:1.5px solid var(--ink);padding-bottom:3px}
+.blog-lead-action span{margin-left:8px}
+.blog-stack{min-width:0;display:flex;flex-direction:column;border-top:1px solid rgba(23,62,54,.22)}
+.blog-stack-row{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"meta mark" "title mark" "summary mark";column-gap:16px;row-gap:2px;align-items:center;align-content:center;padding:11px 0 12px;border-bottom:1px solid rgba(23,62,54,.22);color:inherit;text-decoration:none}
+.blog-stack-meta{grid-area:meta;margin:0;color:#a55f50;font-size:10px;font-weight:700;letter-spacing:.12em;line-height:1.3;text-transform:uppercase}
+.blog-stack-dot{margin:0 .4em;color:#b7aea4;letter-spacing:0}
+.blog-stack-time{color:#79887e;letter-spacing:.12em}
+.blog-stack-title{grid-area:title;margin:0;min-width:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:21px;line-height:1.18;letter-spacing:-.035em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}
+.blog-stack-summary{grid-area:summary;margin:0;min-width:0;color:var(--muted);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.blog-stack-mark{grid-area:mark;align-self:center;justify-self:end;color:var(--ink);font-size:18px;line-height:1}
+.blog-stack-row:hover .blog-stack-title{color:#cf5d44}
+.blog-stack-archive{box-shadow:inset 3px 0 0 var(--coral);padding-left:12px}
+.blog-stack-archive .blog-stack-summary{-webkit-line-clamp:2}
+.blog-stack-cta{font-family:'DM Sans',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:0;line-height:1.2;white-space:nowrap;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.blog-stack-cta span{margin-left:6px}
+@media(max-width:760px){
+  .blog-section.section{padding:36px 0}
+  .blog-section .section-intro{max-width:none}
+  .blog-split{grid-template-columns:1fr;row-gap:22px}
+  .blog-lead-card h3{font-size:28px}
+  .blog-lead-excerpt{display:block;font-size:16px;line-height:1.6;-webkit-line-clamp:unset;overflow:visible}
+  .blog-lead-body{padding:16px 16px 18px;gap:9px}
+  .blog-stack-row{padding:14px 0 15px}
+  .blog-stack-title{display:block;overflow:visible;font-size:22px;-webkit-line-clamp:unset}
+  .blog-stack-summary{font-size:15px;line-height:1.5;-webkit-line-clamp:2}
+  .blog-stack-archive{grid-template-columns:1fr;grid-template-areas:"meta" "title" "summary" "mark";padding-left:20px}
+  .blog-stack-archive .blog-stack-mark{justify-self:start;margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.blog-lead-card,.blog-stack-title{transition:none}}
