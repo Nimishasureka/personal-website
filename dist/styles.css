@@ -150,3 +150,142 @@
 .project-list a:hover{color:#cf5d44}
 @media(max-width:760px){.project-list li{grid-template-columns:44px minmax(0,1fr);align-items:start;gap:4px 14px;padding:18px 0}.project-index{font-size:22px;padding-top:2px}.project-link{font-size:22px}.project-tag{grid-column:2;white-space:normal}}
 @media(prefers-reduced-motion:reduce){.project-link,.project-list .project-secondary-link{transition:none}}
+
+/* Compact rhythm.
+   Display headings, section padding, and card proportions are tightened so a
+   section fits in one view. Body-copy font sizes are left as they were.
+   .brand-mark is intentionally not restyled. */
+.header-inner{height:64px;gap:24px}
+.header-contact{padding:8px 14px}
+.hero{min-height:0;gap:20px;padding-top:32px;padding-bottom:36px}
+.eyebrow{margin-bottom:12px}
+.hero h1{font-size:clamp(44px,4vw,60px);line-height:1.02;margin-bottom:12px}
+.hero-lede{margin-bottom:18px}
+.hero-actions{gap:20px}
+.button{gap:14px;padding:11px 18px}
+.hero-footnote{margin-top:22px}
+.hero-art{height:420px}
+.art-sun{width:328px;height:328px}
+.art-ring-one{width:378px;height:378px}
+.art-ring-two{width:420px;height:420px}
+.art-panel{width:236px;height:300px;border-width:9px;border-radius:128px 128px 16px 16px}
+.art-panel:before{width:172px;height:172px;top:34px;left:32px}
+.art-panel:after{width:150px;height:150px;bottom:-78px;right:-54px}
+.art-monogram{font-size:136px;margin-left:-22px}
+.sticker-top{padding:12px 14px;font-size:12px}
+.sticker-top span{font-size:16px}
+.sticker-bottom{padding:9px 16px 9px 11px}
+.sticker-flower{font-size:24px;margin-right:8px}
+.art-orb{width:56px;height:56px}
+.ticker{height:52px}
+.ticker-track{gap:32px}
+.ticker span,.ticker b{font-size:20px}
+.section{padding:48px 0}
+.section-kicker{margin-bottom:8px}
+.section-heading{gap:32px;margin-bottom:20px}
+.section h2{font-size:clamp(34px,3vw,48px);line-height:1.06}
+.project-list li{padding:11px 0;gap:4px 14px}
+.project-index{font-size:20px}
+.project-link{font-size:20px}
+.archive-strip{padding-top:14px;margin-top:12px;gap:14px}
+.story-layout{gap:8%}
+.story-art{height:360px}
+.story-art:before{width:300px;height:300px}
+.story-art:after{width:188px;height:188px}
+.story-art-squiggle{font-size:390px;top:-18%;left:20%}
+.story-art-star{font-size:64px}
+.story-art-caption{font-size:26px;bottom:22px;left:26px}
+.story-copy h2{margin-bottom:14px}
+.story-copy .arrow-link{margin-top:12px}
+.principles-head{margin-bottom:16px}
+.principles-grid article{padding:14px 28px 16px 0;min-height:0}
+.principles-grid article:not(:first-child){padding-left:28px}
+.principle-icon{height:46px;font-size:40px;line-height:1}
+.principles-grid h3{font-size:22px;margin-bottom:6px}
+.learning-layout{gap:8%}
+.learning-intro h2{margin-bottom:12px}
+.learning-steps li{padding:11px 0;gap:12px;grid-template-columns:44px 1fr}
+.learning-steps li>span{font-size:20px}
+.learning-steps h3{font-size:20px;margin-bottom:4px}
+.blog-section{padding:28px 0 16px}
+.blog-heading{margin-bottom:12px}
+.blog-grid{gap:14px}
+.blog-card-cover{aspect-ratio:2/1}
+.blog-card-featured-label{top:10px;left:10px;padding:5px 9px}
+.blog-card-content{padding:10px 14px 12px}
+.blog-card-meta{margin-bottom:6px}
+.blog-card h3{font-size:21px;line-height:1.18;margin-bottom:6px}
+.blog-card p{margin-bottom:10px}
+.blog-section-foot{margin-top:10px;padding-top:10px}
+.blog-archive{gap:14px;padding:12px 16px;margin-top:10px}
+.blog-archive-mark{width:40px;height:40px;flex-basis:40px;font-size:22px}
+.blog-archive h3{font-size:20px}
+.blog-archive>a{padding:8px 14px}
+.outside-layout{gap:6%}
+.outside-copy h2{margin-bottom:12px}
+.outside-tags{margin-top:14px}
+.outside-art{height:260px}
+.outside-art:before{width:240px;height:240px}
+.outside-art:after{width:140px;height:140px}
+.outside-flower{font-size:168px;top:10%;left:22%}
+.outside-card{padding:11px 16px}
+.contact-section{padding:52px 0 56px}
+.contact-section h2{font-size:clamp(40px,3.8vw,58px);line-height:1.02;margin-bottom:12px}
+.contact-section p:not(.section-kicker){margin-bottom:18px}
+.contact-decoration{font-size:300px;top:-18%}
+.footer{padding:36px 0}
+.footer-inner{gap:48px}
+.hero,.section,.contact-section{scroll-margin-top:76px}
+.blog-page-hero{padding:44px 0 36px}
+.blog-page-hero h1{font-size:clamp(44px,4.2vw,62px);margin-bottom:12px}
+.blog-page-accent{font-size:200px;top:-20%}
+.blog-list-intro{margin-bottom:18px}
+.blog-list-intro h2{font-size:clamp(32px,2.8vw,44px)}
+.blog-page-bottom{margin-top:18px;padding-top:14px}
+@media (max-width:1050px){
+  .hero-art{transform:none}
+  .section{padding:44px 0}
+  .blog-grid{gap:12px}
+}
+@media (max-width:760px){
+  .header-inner{height:60px}
+  .hero{padding:28px 0 4px}
+  .hero h1{font-size:clamp(40px,10vw,50px)}
+  .hero-footnote{margin-top:18px}
+  .hero-art{height:320px;width:min(100%,420px);max-width:100%;transform:none;left:50%;translate:-50% 0;margin-bottom:0}
+  .art-sun{width:250px;height:250px}
+  .art-ring-one{width:288px;height:288px}
+  .art-ring-two{width:320px;height:320px}
+  .art-panel{width:180px;height:228px;border-width:8px;border-radius:96px 96px 14px 14px}
+  .art-panel:before{width:128px;height:128px;top:26px;left:24px}
+  .art-panel:after{width:112px;height:112px;bottom:-58px;right:-40px}
+  .art-monogram{font-size:104px;margin-left:-16px}
+  .ticker{height:44px}
+  .ticker span,.ticker b{font-size:18px}
+  .section{padding:36px 0}
+  .section h2{font-size:clamp(32px,8.2vw,42px)}
+  .section-heading{gap:14px;margin-bottom:16px}
+  .project-list li{padding:12px 0}
+  .project-index{font-size:18px}
+  .project-link{font-size:20px}
+  .story-art{height:250px;max-width:420px}
+  .story-art:before{width:220px;height:220px}
+  .story-art:after{width:140px;height:140px}
+  .story-art-squiggle{font-size:260px;top:-30%;left:10%}
+  .story-art-star{font-size:48px}
+  .story-art-caption{font-size:22px;bottom:16px;left:18px}
+  .principles-grid article,.principles-grid article:not(:first-child){padding:14px 0;min-height:0}
+  .principle-icon{height:40px;font-size:34px}
+  .outside-art{height:210px}
+  .outside-flower{font-size:130px}
+  .outside-art:before{width:190px;height:190px}
+  .outside-art:after{width:110px;height:110px}
+  .contact-section{padding:40px 0 44px}
+  .contact-section h2{font-size:clamp(36px,9.5vw,48px)}
+  .contact-decoration{font-size:180px;top:8%;right:-18%}
+  .blog-card-cover{aspect-ratio:1.85/1}
+  .blog-page-hero{padding:32px 0 24px}
+  .blog-page-hero h1{font-size:clamp(40px,10vw,50px)}
+  .blog-page-accent{font-size:140px}
+  .footer-inner{gap:20px}
+}
