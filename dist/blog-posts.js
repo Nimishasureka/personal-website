@@ -2,12 +2,12 @@
 window.NIMISHA_BLOG_POSTS = [
   {
     title: 'Prepare First, Wider Spans Succeed',
-    summary: 'A five-level pyramid for leaders who want a wider span. Put tools, trust, player coaches, and neighboring skills in place before a pilot moves a manager from about 7–8 people to about 10–12.',
+    summary: 'Two findings on reach and solo founders, then a five-level pyramid. Move a span from about 7–8 toward 8–10, and up to 10–12 only where the team is ready.',
     category: 'Workforce Planning',
     dateDisplay: 'December 16, 2026',
-    readTime: '7 min read',
+    readTime: '8 min read',
     cover: 'images/blog-wider-spans.svg',
-    coverAlt: 'A five-level pyramid, wide at the base, with the span moving from 7–8 to 10–12 at the top',
+    coverAlt: 'A five-level pyramid, wide at the base, with the span moving from 7–8 toward 8–10, and up to 10–12 when ready',
     url: 'blog/prepare-first-wider-spans-succeed.html'
   },
   {
