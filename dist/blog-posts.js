@@ -1,6 +1,16 @@
 // Newest first. Add each future on-site article here after creating its page.
 window.NIMISHA_BLOG_POSTS = [
   {
+    title: 'Player Coach Myths, Hiring Succeeds',
+    summary: 'Player-coach is an older management role, back as organizations flatten. How to hire for hands-on work and a coaching habit, and how to protect junior development.',
+    category: 'Hiring',
+    dateDisplay: 'December 16, 2026',
+    readTime: '6 min read',
+    cover: 'images/blog-player-coach.svg',
+    coverAlt: 'Three columns: a tall coordination bar for a traditional manager, a split bar for a player coach, and a hands-on bar for a senior individual contributor',
+    url: 'blog/player-coach-myths-hiring-succeeds.html'
+  },
+  {
     title: 'The Post-AI Workforce Planning Playbook',
     summary: 'An interactive pre-AI vs. post-AI org and P&L simulator. Compare a traditional pyramid with a flatter, AI-supported team and see what that does to hiring and the budget.',
     category: 'Workforce Planning',
