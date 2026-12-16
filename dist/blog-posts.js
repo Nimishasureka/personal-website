@@ -2,10 +2,10 @@
 window.NIMISHA_BLOG_POSTS = [
   {
     title: 'Prepare First, Wider Spans Succeed',
-    summary: 'Two findings on reach and solo founders, then a five-level pyramid. Move a span from about 7–8 toward 8–10, and up to 10–12 only where the team is ready.',
+    summary: 'How a manager’s span is shifting in AI-native companies, and the five layers to put in place before moving from about 7–8 people toward 8–10.',
     category: 'Workforce Planning',
     dateDisplay: 'December 16, 2026',
-    readTime: '8 min read',
+    readTime: '5 min read',
     cover: 'images/blog-wider-spans.svg',
     coverAlt: 'A five-level pyramid, wide at the base, with the span moving from 7–8 toward 8–10, and up to 10–12 when ready',
     url: 'blog/prepare-first-wider-spans-succeed.html'
