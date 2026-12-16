@@ -1,6 +1,16 @@
 // Newest first. Add each future on-site article here after creating its page.
 window.NIMISHA_BLOG_POSTS = [
   {
+    title: 'Prepare First, Wider Spans Succeed',
+    summary: 'A five-level pyramid for leaders who want a wider span. Put tools, trust, player coaches, and neighboring skills in place before a pilot moves a manager from about 7–8 people to about 10–12.',
+    category: 'Workforce Planning',
+    dateDisplay: 'December 16, 2026',
+    readTime: '7 min read',
+    cover: 'images/blog-wider-spans.svg',
+    coverAlt: 'A five-level pyramid, wide at the base, with the span moving from 7–8 to 10–12 at the top',
+    url: 'blog/prepare-first-wider-spans-succeed.html'
+  },
+  {
     title: 'The Post-AI Workforce Planning Playbook',
     summary: 'An interactive pre-AI vs. post-AI org and P&L simulator. Compare a traditional pyramid with a flatter, AI-supported team and see what that does to hiring and the budget.',
     category: 'Workforce Planning',
