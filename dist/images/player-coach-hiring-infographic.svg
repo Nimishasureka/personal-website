@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" role="img" aria-labelledby="pcTitle pcDesc">
+  <title id="pcTitle">Hire the player coach</title>
+  <desc id="pcDesc">Traditional manager, player coach, and senior individual contributor, with a hiring time split, five signals, and three guardrails for junior development.</desc>
+  <rect width="1080" height="1350" fill="#f6f2e9"/>
+  <circle cx="980" cy="70" r="150" fill="#e4d4f2"/>
+  <circle cx="40" cy="1290" r="170" fill="#f6e3a4"/>
+  <path d="m48 46 8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#f78368"/>
+
+  <text x="72" y="118" fill="#a65c47" font-family="DM Sans, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="3.2">NIMISHA SUREKA · HIRING</text>
+  <text x="72" y="196" fill="#173e36" font-family="Fraunces, Georgia, serif" font-size="76" font-weight="600">Hire the player coach</text>
+  <text x="72" y="252" fill="#c44732" font-family="Fraunces, Georgia, serif" font-size="36" font-weight="600">An older role. A current hire.</text>
+
+  <g font-family="DM Sans, Arial, sans-serif">
+    <rect x="72" y="300" width="936" height="132" rx="18" fill="#fffdf8" stroke="#e4ddd0"/>
+    <rect x="72" y="300" width="14" height="132" rx="7" fill="#173e36"/>
+    <text x="116" y="354" fill="#173e36" font-family="Fraunces, Georgia, serif" font-size="40" font-weight="600">Traditional manager</text>
+    <text x="116" y="398" fill="#3e564b" font-size="30" font-weight="600">Runs the system around the work.</text>
+
+    <rect x="72" y="450" width="936" height="132" rx="18" fill="#fffdf8" stroke="#173e36" stroke-width="3"/>
+    <rect x="72" y="450" width="14" height="132" rx="7" fill="#f0c14d"/>
+    <text x="116" y="504" fill="#173e36" font-family="Fraunces, Georgia, serif" font-size="40" font-weight="600">Player coach</text>
+    <text x="116" y="548" fill="#3e564b" font-size="30" font-weight="600">Does the work, and coaches the team.</text>
+
+    <rect x="72" y="600" width="936" height="132" rx="18" fill="#fffdf8" stroke="#e4ddd0"/>
+    <rect x="72" y="600" width="14" height="132" rx="7" fill="#8fb59a"/>
+    <text x="116" y="654" fill="#173e36" font-family="Fraunces, Georgia, serif" font-size="40" font-weight="600">Senior individual contributor</text>
+    <text x="116" y="698" fill="#3e564b" font-size="30" font-weight="600">Does the work. Coaching is not the job.</text>
+  </g>
+
+  <rect x="72" y="772" width="454" height="400" rx="18" fill="#fffdf8" stroke="#e4ddd0"/>
+  <text x="96" y="818" fill="#a65c47" font-family="DM Sans, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">NAME THIS IN THE AD</text>
+  <g font-family="DM Sans, Arial, sans-serif" font-weight="700">
+    <text x="96" y="868" fill="#173e36" font-size="28">Hands-on</text>
+    <rect x="96" y="882" width="250" height="18" rx="9" fill="#efeae0"/>
+    <rect x="96" y="882" width="168" height="18" rx="9" fill="#f0c14d"/>
+    <text x="96" y="928" fill="#3e564b" font-size="22" font-weight="600">Enough to stay credible</text>
+
+    <text x="96" y="978" fill="#173e36" font-size="28">Coaching</text>
+    <rect x="96" y="992" width="250" height="18" rx="9" fill="#efeae0"/>
+    <rect x="96" y="992" width="168" height="18" rx="9" fill="#173e36"/>
+    <text x="96" y="1038" fill="#3e564b" font-size="22" font-weight="600">Stays on the calendar</text>
+
+    <text x="96" y="1086" fill="#173e36" font-size="28">Coordination</text>
+    <rect x="96" y="1100" width="250" height="18" rx="9" fill="#efeae0"/>
+    <rect x="96" y="1100" width="62" height="18" rx="9" fill="#e7a090"/>
+    <text x="96" y="1146" fill="#3e564b" font-size="22" font-weight="600">The thin slice</text>
+  </g>
+
+  <rect x="546" y="772" width="462" height="400" rx="18" fill="#173e36"/>
+  <text x="574" y="818" fill="#f0c14d" font-family="DM Sans, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">FIVE HIRING SIGNALS</text>
+  <g font-family="DM Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#fffdf8">
+    <text x="574" y="878">1   Hands-on credibility</text>
+    <text x="574" y="934">2   A coaching habit</text>
+    <text x="574" y="990">3   Judgment</text>
+    <text x="574" y="1046">4   Humans + AI tokens</text>
+    <text x="574" y="1102">5   Develops others</text>
+  </g>
+
+  <rect x="72" y="1196" width="936" height="108" rx="18" fill="#d7ead6"/>
+  <text x="96" y="1240" fill="#a65c47" font-family="DM Sans, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">PROTECT JUNIOR DEVELOPMENT</text>
+  <text x="96" y="1280" fill="#173e36" font-family="DM Sans, Arial, sans-serif" font-size="26" font-weight="700">Narrower spans  ·  Coaching is measured  ·  Track growth</text>
+
+  <text x="72" y="1338" fill="#5c6d64" font-family="DM Sans, Arial, sans-serif" font-size="22" font-weight="600">Bar lengths are a hiring design, not a study result.</text>
+</svg>

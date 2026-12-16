@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">Traditional manager, player coach, and senior individual contributor</title>
+  <desc id="desc">Three simple columns. A tall coordination bar, a split hands-on and coaching bar, and a hands-on bar.</desc>
+  <rect width="600" height="400" fill="#d9e7d7"/>
+  <circle cx="78" cy="330" r="118" fill="#f4d6a0"/>
+  <circle cx="528" cy="64" r="92" fill="#cab7e7"/>
+  <path d="m86 58 7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#f27d6b"/>
+  <rect x="72" y="72" width="456" height="256" rx="20" fill="#fffdf8" stroke="#214b3d" stroke-width="7"/>
+  <path d="M75 128h450" stroke="#214b3d" stroke-width="7"/>
+  <circle cx="98" cy="100" r="6" fill="#f27d6b"/>
+  <circle cx="118" cy="100" r="6" fill="#ebc76f"/>
+  <circle cx="138" cy="100" r="6" fill="#83b990"/>
+  <g fill="#214b3d" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.1">
+    <text x="118" y="160">MANAGER</text>
+    <text x="248" y="160">PLAYER COACH</text>
+    <text x="430" y="160">SENIOR IC</text>
+  </g>
+  <rect x="126" y="184" width="28" height="96" rx="8" fill="#214b3d"/>
+  <rect x="126" y="260" width="28" height="20" rx="6" fill="#f0c14d"/>
+  <rect x="214" y="184" width="22" height="48" rx="7" fill="#f0c14d"/>
+  <rect x="242" y="184" width="22" height="48" rx="7" fill="#214b3d"/>
+  <rect x="270" y="240" width="22" height="40" rx="7" fill="#e7a090"/>
+  <rect x="438" y="184" width="28" height="96" rx="8" fill="#f0c14d"/>
+  <rect x="438" y="184" width="28" height="18" rx="6" fill="#214b3d"/>
+  <path d="m520 292 6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#f27d6b"/>
+</svg>
