@@ -1,8 +1,8 @@
 // Newest first. Add each future on-site article here after creating its page.
 window.NIMISHA_BLOG_POSTS = [
   {
-    title: 'Prepare First, Wider Spans Succeed',
-    summary: 'Headlines are chasing extreme spans. The broader reality is about one or two more people per manager, after five rungs of readiness.',
+    title: 'How Wider Manager Spans Succeed',
+    summary: 'How a people manager’s span of control can move from about 7 to 8 toward 8 to 10, after four rungs of preparation.',
     category: 'Workforce Planning',
     dateDisplay: 'December 16, 2026',
     readTime: '5 min read',
