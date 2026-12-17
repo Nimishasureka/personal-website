@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">The Readiness Ladder</title>
+  <desc id="desc">Five rungs, the first at the bottom. Do not skip a rung. The top rung moves from 7 to 8 today toward 8 to 10 and up to 10 to 12 when ready.</desc>
+  <rect width="600" height="400" fill="#d9e7d7"/>
+  <circle cx="78" cy="330" r="118" fill="#f4d6a0"/>
+  <circle cx="528" cy="64" r="92" fill="#cab7e7"/>
+  <path d="m86 58 7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#f27d6b"/>
+  <rect x="72" y="72" width="456" height="256" rx="20" fill="#fffdf8" stroke="#214b3d" stroke-width="7"/>
+  <path d="M75 116h450" stroke="#214b3d" stroke-width="7"/>
+  <circle cx="98" cy="94" r="6" fill="#f27d6b"/>
+  <circle cx="118" cy="94" r="6" fill="#ebc76f"/>
+  <circle cx="138" cy="94" r="6" fill="#83b990"/>
+  <rect x="168" y="148" width="14" height="148" rx="4" fill="#214b3d"/>
+  <rect x="182" y="156" width="150" height="16" rx="6" fill="#f78368"/>
+  <rect x="182" y="180" width="176" height="16" rx="6" fill="#e4d4f2"/>
+  <rect x="182" y="204" width="202" height="16" rx="6" fill="#f0c14d"/>
+  <rect x="182" y="228" width="228" height="16" rx="6" fill="#d7ead6"/>
+  <rect x="182" y="252" width="254" height="16" rx="6" fill="#214b3d"/>
+  <text x="300" y="300" text-anchor="middle" fill="#214b3d" font-family="Arial,sans-serif" font-size="13" font-weight="700">Don’t skip a rung</text>
+  <path d="m520 292 6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#f27d6b"/>
+</svg>

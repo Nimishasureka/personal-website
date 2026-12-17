@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f2e9" />
+  <meta name="description" content="How a people manager's span of control can move from about 7 to 8 toward 8 to 10, after four rungs of preparation." />
+  <title>How Wider Manager Spans Succeed | Nimisha Sureka</title>
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://nimishasureka.github.io/personal-website/blog/prepare-first-wider-spans-succeed.html" />
+  <meta property="og:title" content="How Wider Manager Spans Succeed" />
+  <meta property="og:description" content="A Readiness Ladder for people managers: from about 7 to 8 direct reports toward 8 to 10, and 10 to 12 when the team is ready." />
+  <meta property="og:image" content="https://nimishasureka.github.io/personal-website/images/readiness-ladder-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Readiness Ladder: tools and fluency, adjacent skills, player-coach managers, upskilling from power users, then wider spans." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How Wider Manager Spans Succeed" />
+  <meta name="twitter:description" content="A Readiness Ladder for people managers: from about 7 to 8 direct reports toward 8 to 10, and 10 to 12 when the team is ready." />
+  <meta name="twitter:image" content="https://nimishasureka.github.io/personal-website/images/readiness-ladder-preview.png" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,20,1;9..144,600,20,1&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .article-hero{padding:36px 0 28px}
+    .article-hero h1{font-size:clamp(34px,4vw,46px);line-height:1.08;margin-bottom:12px}
+    .article-feature{margin:20px 0 0}
+    .article-body{padding:32px 0 72px}
+    .article-body h2{font-size:clamp(26px,2.6vw,32px);line-height:1.15;margin:1.05em 0 .4em}
+    .article-body h3{font-size:22px;margin:1em 0 .35em}
+    .article-body .published,.article-body .mine{margin:0 0 1.15em;padding:2px 0 2px 14px}
+    .article-body .published{border-left:3px solid #173e36}
+    .article-body .mine{border-left:3px solid #f78368}
+    .article-body .tag{display:block;margin-bottom:4px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a65c47}
+    .article-body .published .tag{color:#173e36}
+    .monday{margin:0 0 1.15em;padding:12px 14px;background:#f6f2e9;border-radius:12px}
+    .monday b{display:block;margin-bottom:4px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a65c47}
+    .span-board{margin:4px 0 8px;padding:14px 14px 12px;background:#f6f2e9;border:1px solid #e4ddd0;border-radius:16px;box-shadow:0 12px 32px rgba(23,62,54,.06)}
+    .article-body .span-kicker{margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a65c47}
+    .article-body .span-board h2{font-size:clamp(24px,2.4vw,28px);line-height:1.15;margin:0 0 4px;letter-spacing:-.03em}
+    .article-body .span-board p{margin:0}
+    .article-body .span-lead{margin:0 0 12px;color:#3e564b}
+    .article-body .span-note{margin:10px 0 0;color:#5c6d64}
+    .article-body .monday{margin:0 0 1.15em}
+    .span-shift{margin:0 0 12px;padding:12px 14px;background:#fffdf8;border:1px solid #173e36;border-radius:14px;text-align:center}
+    .span-shift .span-kicker{margin-bottom:8px}
+    .span-nums{display:flex;align-items:center;justify-content:center;gap:16px 22px;flex-wrap:wrap}
+    .span-nums p{margin:0}
+    .span-nums strong{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3.4vw,36px);line-height:1;letter-spacing:-.04em;font-weight:600;color:#173e36}
+    .span-nums span{display:block;margin-top:2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a65c47}
+    .span-arrow{font-family:Fraunces,Georgia,serif;font-size:36px;line-height:1;color:#f78368}
+    .article-body .span-levels{display:flex;flex-direction:column;align-items:center;gap:8px;list-style:none;margin:0;padding:0}
+    .article-body .span-levels li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;width:var(--w);margin:0;border-radius:14px;padding:10px 14px 12px}
+    .span-levels li:nth-child(1){--w:64%;background:#f78368;color:#173e36}
+    .span-levels li:nth-child(2){--w:73%;background:#e4d4f2;color:#173e36}
+    .span-levels li:nth-child(3){--w:82%;background:#f0c14d;color:#173e36}
+    .span-levels li:nth-child(4){--w:91%;background:#d7ead6;color:#173e36}
+    .span-levels li:nth-child(5){--w:100%;background:#173e36;color:#fffdf8}
+    .span-step{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.1;font-weight:600}
+    .article-body .span-levels h3{font-size:20px;line-height:1.25;letter-spacing:-.03em;margin:0 0 2px;color:inherit}
+    .article-body .span-levels p{margin:0;line-height:1.45}
+    .span-note{margin:10px 0 0;color:#5c6d64}
+    .span-share{margin:0 0 0}
+    .ladder-flag{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#173e36;color:#fffdf8;font-weight:700;text-align:center;letter-spacing:-.02em}
+    .article-body .ladder{list-style:none;margin:0;padding:0 0 0 14px;border-left:8px solid #173e36;display:flex;flex-direction:column;gap:8px}
+    .article-body .ladder li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start;margin:0 0 0 -4px;border-radius:0 14px 14px 0;padding:10px 12px 12px}
+    .ladder li:nth-child(1){background:#f78368}
+    .ladder li:nth-child(2){background:#e4d4f2}
+    .ladder li:nth-child(3){background:#f0c14d}
+    .ladder li:nth-child(4){background:#d7ead6}
+    .ladder li:nth-child(5){background:#173e36;color:#fffdf8}
+    .article-body .ladder h3{font-size:20px;line-height:1.25;letter-spacing:-.03em;margin:0 0 2px;color:inherit}
+    .article-body .ladder p{margin:0;line-height:1.45}
+    .ladder-pace{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-top:4px;font-weight:700}
+    .ladder-pace b{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;letter-spacing:-.03em}
+    .leader-takeaways{margin:8px 0 8px;padding:18px 18px 4px;background:#f6f2e9;border:1px solid #e4ddd0;border-radius:16px;box-shadow:0 12px 32px rgba(23,62,54,.06)}
+    .leader-takeaways-kicker{margin:0 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#a65c47}
+    .article-body .leader-takeaways h2{font-size:clamp(26px,2.6vw,32px);line-height:1.12;margin:0 0 4px}
+    .article-body .leader-takeaways ol{list-style:none;margin:0;padding:0}
+    .article-body .leader-takeaways li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 12px;align-items:start;margin:0;padding:12px 0;border-top:1px solid #e4ddd0}
+    .leader-takeaways li>span{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.15;letter-spacing:-.04em;color:#a65c47}
+    .article-body .leader-takeaways h3{font-size:20px;line-height:1.25;letter-spacing:-.03em;font-weight:600;margin:0 0 4px;color:#173e36}
+    .article-body .leader-takeaways p{margin:0;line-height:1.55}
+    .article-body .source-list{list-style:none;margin:0;padding:0}
+    .article-body .source-list li{margin:0;padding:8px 0;border-top:1px solid #e4ddd0;line-height:1.45}
+    .article-body .source-list li:first-child{border-top:0}
+    @media(max-width:760px){
+      .article-hero{padding:28px 0 20px}
+      .article-hero h1{font-size:clamp(32px,8vw,40px)}
+      .span-levels li:nth-child(1){--w:86%}
+      .span-levels li:nth-child(2){--w:90%}
+      .span-levels li:nth-child(3){--w:94%}
+      .span-levels li:nth-child(4){--w:97%}
+      .span-levels li:nth-child(5){--w:100%}
+      .span-levels li{grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 12px}
+      .leader-takeaways{padding:14px 14px 2px}
+      .article-body .leader-takeaways li{grid-template-columns:32px minmax(0,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Nimisha Sureka, back to homepage"><span class="brand-mark">ns<span class="brand-dot">.</span></span><span class="brand-name">Nimisha Sureka</span></a>
+      <nav class="nav" aria-label="Main navigation"><a href="../index.html#work">Projects</a><a href="../index.html#story">Story</a><a href="../index.html#learn">Learning path</a><a href="../blog.html" aria-current="page">Blog</a><a href="../index.html#outside">Beyond work</a></nav>
+      <a class="header-contact" href="https://www.linkedin.com/in/nimishasureka/" target="_blank" rel="noopener noreferrer">Let's connect <span aria-hidden="true">↗</span></a>
+      <button class="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="../index.html#work">Projects</a><a href="../index.html#story">Story</a><a href="../index.html#learn">Learning path</a><a href="../blog.html" aria-current="page">Blog</a><a href="../index.html#outside">Beyond work</a></nav>
+  </header>
+  <main id="main">
+    <header class="article-hero"><div class="container"><p class="section-kicker">WORKFORCE PLANNING / NIMISHA SUREKA</p><h1>How Wider Manager Spans Succeed</h1><p class="article-deck">Leaders are asking how many direct reports one people manager can have. Here is a way to move from about 7 to 8 toward 8 to 10, and to 10 to 12 when the team is ready.</p><div class="article-meta"><span>December 16, 2026</span><span>5 min read</span></div><figure class="article-feature"><img src="../images/blog-readiness-ladder.svg" alt="A five-rung ladder, rung 1 at the bottom, with the span moving from 7–8 today toward 8–10 and up to 10–12 when ready" /></figure></div></header>
+    <article class="article-body">
+      <div class="container">
+        <p>Span of control is the number of direct reports a people manager has. For a long time, many leadership teams used a span of about 7 to 8. Recently, several large companies have said they will make that span much wider. They expect an advanced tool like AI, when people use it well, to take some coordination work off the people manager.</p>
+        <p>Meta is building a new applied AI group. That group is aiming for as many as 50 direct reports for one people manager. Coinbase told its leaders to use no more than five layers. Those leaders will have 15 or more direct reports, and they will work as player-coach managers. They keep a hands-on slice of the work while they lead people. Google said it now has 35% fewer people managers who oversee small teams, compared with a year earlier. Amazon asked each organization to increase the ratio of individual contributors to people managers by at least 15%.</p>
+        <p>A few months after the 50-to-1 aim, Meta invited some people in that same group to become people managers again. Some of them had been people managers before.</p>
+        <p>Those announcements describe plans in a few companies. A wider set of records shows a smaller change. The records cover 11,000 companies and 3.9 million employees. At AI-native companies, people managers have roughly one to two more direct reports than people managers at peer companies. The count comes before any agents those managers also oversee. In the AI-native companies, 14% of employees are people managers. At the peer companies, 17% to 23% of employees are people managers. The researchers call the findings directional. That means they are an early signal from this sample, and you can use them to plan.</p>
+        <p>A span of 50 direct reports can be a trial in a small group of senior specialists. If you want a wider span across a whole organization, first change how people managers do their work. This follows <a href="workforce-planning-post-ai-simulator.html">The Post-AI Workforce Planning Playbook</a>. That piece keeps the same budget, uses fewer layers, and funds player-coach managers together with humans + AI tokens.</p>
+
+        <h2>What a careful span looks like</h2>
+        <p>Different work needs a different span of control. A people manager who still does a large share of the work, and who is still teaching that work, usually has 3 to 5 direct reports. A coach usually has 6 or 7. A supervisor, where the work is more standard, usually has 8 to 10. A facilitator, where people can already do the work with little daily direction, usually has 11 to 15. A span of about 7 or 8 sits between the coach and the supervisor. Many teams have used that span.</p>
+        <p>In the United States, the average number of direct reports rose from 10.9 in 2024 to 12.1 in 2025. A team of 12 or more can do well when the people manager is effective and has support. Use that average to understand the country. Set your own span from the work, and from the support you give the people manager.</p>
+        <p>The records do not name one certain cause for the slightly wider spans at AI-native companies. One possible cause is coordination work. When people use an advanced tool like AI well, it can route tasks, track progress, and compile updates. The same change can ask the people manager to make more judgments. Set the span from that person’s capacity for judgment, coaching, and oversight. A wider span works when the people manager’s work changes. Put the new capabilities and responsibilities in place before you remove a management layer.</p>
+        <p>A report from one company describes work that sits next to employees. About 43,000 agents were running at the same time as about 5,300 employees. People steered many of those agents with short questions and approvals. The report says the volume of messages and code almost certainly overstates productivity. I read the report as a picture of work a people manager may need to watch. The report does not set a span of control.</p>
+        <p>More than half of CEOs plan to use AI within five years to reduce the number of management layers. One path is about 20% more direct reports for each people manager. If you start from 7 or 8, 20% more is about 8 to 10. At the same time, 75% of CHROs say people managers are more overwhelmed than ever. Only 8% of HR leaders say people managers are ready. Check that readiness before you increase the span of control.</p>
+
+        <h2>The Readiness Ladder</h2>
+        <p>A wider span needs preparation. I use a Readiness Ladder with five rungs. Start at rung 1. Complete each rung before you start the next one. Rung 5 is the change in span of control. The four rungs below it prepare the organization for that change.</p>
+
+        <figure class="span-board">
+          <p class="span-kicker">The Readiness Ladder · my model</p>
+          <h2 id="ladder-title">Don’t skip a rung</h2>
+          <p class="span-lead">Start at rung 1. Complete each rung before you start the next one.</p>
+          <p class="ladder-flag">Don’t skip a rung</p>
+          <ol class="ladder">
+            <li>
+              <span class="span-step">5</span>
+              <div>
+                <h3>Wider spans for people managers</h3>
+                <p class="ladder-pace"><b>7–8</b> today <span aria-hidden="true">→</span> <b>8–10</b> next <span aria-hidden="true">→</span> <b>10–12</b> when ready</p>
+              </div>
+            </li>
+            <li>
+              <span class="span-step">4</span>
+              <div>
+                <h3>Org-wide upskilling from power users</h3>
+                <p>Capture what power users do well, and teach it across the organization.</p>
+              </div>
+            </li>
+            <li>
+              <span class="span-step">3</span>
+              <div>
+                <h3>Player-coach managers</h3>
+                <p>A hands-on slice of the work, and they still lead people.</p>
+              </div>
+            </li>
+            <li>
+              <span class="span-step">2</span>
+              <div>
+                <h3>Adjacent skills</h3>
+                <p>People grow into a nearby skill and need less day-to-day hand-holding.</p>
+              </div>
+            </li>
+            <li>
+              <span class="span-step">1</span>
+              <div>
+                <h3>Tools and fluency</h3>
+                <p>Tools, a usage budget, and time to get fluent on real work.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="span-note">This ladder is my model for leaders. I would use the numbers on rung 5 in a pilot.</p>
+        </figure>
+        <p class="span-share"><a href="../images/readiness-ladder-linkedin.png">Open the LinkedIn version of this graphic</a> (1080×1350).</p>
+
+        <h2>Tools and fluency</h2>
+        <p>Rung 1 gives people a way to practice. Give every employee the tools. Give them a usage budget, which I call humans + AI tokens. Give them protected time to become fluent on their real work.</p>
+
+        <h2>Adjacent skills</h2>
+        <p>Rung 2 helps people do more of the work without waiting for daily direction. Help people grow into adjacent skills, the skills that sit next to the work they already do. While you do this, watch whether junior people are developing.</p>
+
+        <h2>Player-coach managers</h2>
+        <p>Rung 3 changes the people manager’s week. A player-coach manager keeps a hands-on slice of the work and still leads people. Move coaching time from routine checking to conversations that build skill. Keep the coaching time. Change the work you use it for.</p>
+
+        <h2>Org-wide upskilling from power users</h2>
+        <p>Rung 4 spreads a skill that a few people have already learned. Watch what your power users do well with an advanced tool like AI. Write down the patterns that work. Teach those patterns to the whole organization, so people learn them together.</p>
+
+        <h2>Wider spans for people managers</h2>
+        <p>Rung 5 is the span change. Use it after rungs 1 to 4 are in place. On one ready team, move from about 7–8 direct reports toward 8–10. Move to 10–12 only when that team is ready. Keep early-career teams nearer 3 to 5 direct reports. Use a span of 50 direct reports only for a specialist group. For other people managers, use this smaller step.</p>
+
+        <section class="leader-takeaways" aria-labelledby="ready-title">
+          <p class="leader-takeaways-kicker">For leaders and SVPs</p>
+          <h2 id="ready-title">What to do with this</h2>
+          <ol>
+            <li>
+              <span>01</span>
+              <div>
+                <h3>Read a 50-to-1 plan as a specialist trial.</h3>
+                <p>A span of 50 direct reports is a plan for one specialist group. Across many companies, the change so far is about one or two more direct reports. Increase a span when the people manager can still coach.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <h3>Complete the four rungs first.</h3>
+                <p>Complete tools and fluency, adjacent skills, player-coach managers, and org-wide upskilling from power users. Then widen spans for people managers. Meta invited some people back into people-manager roles after it moved quickly to a very flat span. Complete each rung before you start the next one.</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <h3>Keep three measures.</h3>
+                <p>Measure the work the team completes. Measure how junior people are developing. Measure where the people manager’s time goes. If junior people stop developing, return the span to the previous number.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <h2>Sources</h2>
+        <ol class="source-list">
+          <li><a href="https://www.wsj.com/tech/ai/meta-to-create-new-applied-ai-engineering-organization-in-reality-labs-division-d41c4a69" target="_blank" rel="noopener noreferrer">Wall Street Journal, March 2026</a>: Meta’s new applied AI group is aiming for up to 50 people to one manager.</li>
+          <li><a href="https://www.nbcnews.com/business/business-news/google-eliminated-35-percent-managers-overseeing-small-teams-exec-says-rcna227486" target="_blank" rel="noopener noreferrer">NBC News, 27 August 2025</a>: Google said it has 35% fewer managers overseeing small teams than a year earlier.</li>
+          <li><a href="https://www.coinbase.com/blog/building-a-leaner-and-faster-coinbase" target="_blank" rel="noopener noreferrer">Coinbase, 5 May 2026</a>: five layers at most, leaders with 15 or more direct reports, and player-coach leaders.</li>
+          <li><a href="https://www.aboutamazon.com/news/company-news/ceo-andy-jassy-latest-update-on-amazon-return-to-office-manager-team-ratio" target="_blank" rel="noopener noreferrer">Amazon, 16 September 2024</a>: each organization was asked to raise the individual-contributor-to-manager ratio by at least 15%.</li>
+          <li><a href="https://www.fastcompany.com/91606260/meta-just-told-some-of-its-former-managers-to-become-managers-again" target="_blank" rel="noopener noreferrer">Fast Company, 11 September 2026</a>: Meta invited some former managers in that flat AI group back into manager roles.</li>
+        </ol>
+
+        <div class="article-end"><a class="arrow-link" href="../blog.html">Back to the blog <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </article>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="../index.html">Nimisha Sureka<span>.</span></a><p>An independent space for work, ideas, and everything in between.</p></div><div class="footer-links"><a href="../blog.html">All writing ↗</a><a href="#top">Back to top ↑</a></div><span class="copyright">© <span id="year">2026</span> Nimisha Sureka</span></div></footer>
+  <script src="../script.js"></script>
+</body>
+</html>

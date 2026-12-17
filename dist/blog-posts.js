@@ -1,6 +1,16 @@
 // Newest first. Add each future on-site article here after creating its page.
 window.NIMISHA_BLOG_POSTS = [
   {
+    title: 'How Wider Manager Spans Succeed',
+    summary: 'How a people manager’s span of control can move from about 7 to 8 toward 8 to 10, after four rungs of preparation.',
+    category: 'Workforce Planning',
+    dateDisplay: 'December 16, 2026',
+    readTime: '5 min read',
+    cover: 'images/blog-readiness-ladder.svg',
+    coverAlt: 'A five-rung ladder, rung 1 at the bottom, with the span moving from 7–8 today toward 8–10 and up to 10–12 when ready',
+    url: 'blog/prepare-first-wider-spans-succeed.html'
+  },
+  {
     title: 'The Post-AI Workforce Planning Playbook',
     summary: 'An interactive pre-AI vs. post-AI org and P&L simulator. Compare a traditional pyramid with a flatter, AI-supported team and see what that does to hiring and the budget.',
     category: 'Workforce Planning',
