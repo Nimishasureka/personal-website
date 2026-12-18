@@ -2,10 +2,10 @@
 window.NIMISHA_BLOG_POSTS = [
   {
     title: 'How Wider Manager Spans Succeed',
-    summary: 'How a people manager’s span of control can move from about 7 to 8 toward 8 to 10, after four rungs of preparation.',
+    summary: 'What companies are actually doing with span of control, why wider spans need a redefined manager role, and how leaders can widen spans carefully.',
     category: 'Workforce Planning',
     dateDisplay: 'December 16, 2026',
-    readTime: '5 min read',
+    readTime: '3 min read',
     cover: 'images/blog-readiness-ladder.svg',
     coverAlt: 'A five-rung ladder, rung 1 at the bottom, with the span moving from 7–8 today toward 8–10 and up to 10–12 when ready',
     url: 'blog/prepare-first-wider-spans-succeed.html'
