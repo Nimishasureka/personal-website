@@ -35,7 +35,9 @@
     .monday{margin:0 0 1.15em;padding:12px 14px;background:#f6f2e9;border-radius:12px}
     .monday b{display:block;margin-bottom:4px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a65c47}
     .source-chart{margin:0 0 1.15em;padding:12px 12px 10px;background:#f6f2e9;border:1px solid #e4ddd0;border-radius:16px;box-shadow:0 12px 32px rgba(23,62,54,.06);max-width:100%}
-    .article-body .source-chart img{display:block;width:100%;max-width:100%;height:auto;margin:0;border-radius:10px}
+    .article-body .source-chart a.source-shot{display:block;line-height:0;text-decoration:none;border:0;outline:none}
+    .article-body .source-chart a.source-shot:focus-visible{outline:2px solid #173e36;outline-offset:3px;border-radius:12px}
+    .article-body .source-chart img{display:block;width:100%;max-width:100%;height:auto;margin:0;border:0;border-radius:10px;box-shadow:none}
     .article-body .source-chart figcaption{margin:10px 2px 0;font-size:14px;line-height:1.5;color:#5c6d64;overflow-wrap:break-word}
     .article-body .monday{margin:0 0 1.15em}
     .article-body .source-list{list-style:none;margin:0;padding:0}
@@ -91,8 +93,8 @@
         <p>Why can AI-native companies run slightly wider spans? A big part of it is coordination work. When people use an advanced tool like AI well, it can route tasks, track progress, compile updates, and write documentation that used to eat up a manager's week.</p>
         <p>As AI tools take over more of that repetitive work, leaders can test wider spans with real numbers before reorganizing. I built a <a href="workforce-planning-post-ai-simulator.html">Pre- and Post-AI P&amp;L Simulator</a> to see directionally what happens inside an organization when you change the model.</p>
         <figure class="source-chart">
-          <img src="../images/pre-post-ai-pnl-simulator.png" alt="Pre- and Post-AI P&amp;L Simulator showing span of control widened from 8 to 10 direct reports per player-coach manager with AI token investment" />
-          <figcaption><a href="workforce-planning-post-ai-simulator.html">Open the live Pre- and Post-AI P&amp;L Simulator</a></figcaption>
+          <a class="source-shot" href="workforce-planning-post-ai-simulator.html"><img src="../images/pre-post-ai-pnl-simulator.png" alt="Pre- and Post-AI P&amp;L Simulator showing span of control widened from 8 to 10 direct reports per player-coach manager with AI token investment" /></a>
+          <figcaption><a href="workforce-planning-post-ai-simulator.html">Try the live Pre- and Post-AI P&amp;L Simulator</a></figcaption>
         </figure>
         <p>When you move from 8 to 10 direct reports per player-coach manager and invest the savings into humans + AI tokens, the model shows a healthier P&amp;L and higher effective output on the same overall budget.</p>
 
