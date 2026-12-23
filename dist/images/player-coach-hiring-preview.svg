@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle ogDesc">
+  <title id="ogTitle">Player Coach Myths, Hiring Succeeds</title>
+  <desc id="ogDesc">A preview card comparing a traditional manager, a player coach, and a senior individual contributor.</desc>
+  <rect width="1200" height="630" fill="#f6f2e9"/>
+  <circle cx="1080" cy="70" r="140" fill="#e4d4f2"/>
+  <circle cx="70" cy="580" r="120" fill="#f6e3a4"/>
+  <path d="m108 64 9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#f78368"/>
+  <text x="72" y="128" fill="#a65c47" font-family="DM Sans, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2.4">NIMISHA SUREKA · HIRING</text>
+  <text x="72" y="210" fill="#173e36" font-family="Fraunces, Georgia, serif" font-size="64" font-weight="600">Player Coach Myths,</text>
+  <text x="72" y="284" fill="#173e36" font-family="Fraunces, Georgia, serif" font-size="64" font-weight="600">Hiring Succeeds</text>
+  <text x="72" y="348" fill="#3e564b" font-family="DM Sans, Arial, sans-serif" font-size="26" font-weight="600">Hire the manager who still does the work.</text>
+
+  <g font-family="DM Sans, Arial, sans-serif">
+    <rect x="72" y="400" width="320" height="148" rx="16" fill="#fffdf8" stroke="#e4ddd0"/>
+    <rect x="72" y="400" width="12" height="148" fill="#173e36"/>
+    <text x="104" y="458" fill="#173e36" font-family="Fraunces, Georgia, serif" font-size="28" font-weight="600">Traditional manager</text>
+    <text x="104" y="500" fill="#3e564b" font-size="20" font-weight="600">Runs the system</text>
+
+    <rect x="412" y="400" width="320" height="148" rx="16" fill="#fffdf8" stroke="#173e36" stroke-width="3"/>
+    <rect x="412" y="400" width="12" height="148" fill="#f0c14d"/>
+    <text x="444" y="458" fill="#173e36" font-family="Fraunces, Georgia, serif" font-size="28" font-weight="600">Player coach</text>
+    <text x="444" y="500" fill="#3e564b" font-size="20" font-weight="600">Does the work and coaches</text>
+
+    <rect x="752" y="400" width="376" height="148" rx="16" fill="#fffdf8" stroke="#e4ddd0"/>
+    <rect x="752" y="400" width="12" height="148" fill="#8fb59a"/>
+    <text x="784" y="458" fill="#173e36" font-family="Fraunces, Georgia, serif" font-size="28" font-weight="600">Senior IC</text>
+    <text x="784" y="500" fill="#3e564b" font-size="20" font-weight="600">Does the work</text>
+  </g>
+</svg>
