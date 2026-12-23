@@ -11,6 +11,16 @@ window.NIMISHA_BLOG_POSTS = [
     url: 'blog/player-coach-myths-hiring-succeeds.html'
   },
   {
+    title: 'How Wider Manager Spans Succeed',
+    summary: 'What companies are actually doing with span of control, why wider spans need a redefined manager role, and how leaders can widen spans carefully.',
+    category: 'Workforce Planning',
+    dateDisplay: 'December 16, 2026',
+    readTime: '3 min read',
+    cover: 'images/blog-readiness-ladder.svg',
+    coverAlt: 'A five-rung ladder, rung 1 at the bottom, with the span moving from 7–8 today toward 8–10 and up to 10–12 when ready',
+    url: 'blog/prepare-first-wider-spans-succeed.html'
+  },
+  {
     title: 'The Post-AI Workforce Planning Playbook',
     summary: 'An interactive pre-AI vs. post-AI org and P&L simulator. Compare a traditional pyramid with a flatter, AI-supported team and see what that does to hiring and the budget.',
     category: 'Workforce Planning',
